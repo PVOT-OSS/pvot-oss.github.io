@@ -44,6 +44,7 @@ Key facts:
 - [About]({{ '/about/' | absolute_url }}): what Pvot is and who builds it.
 - [Privacy]({{ '/privacy/' | absolute_url }}): what the apps, the OS and this website collect (nothing).
 - [All apps]({{ '/apps/' | absolute_url }}): the full catalog by category.
+- [Compare]({{ '/compare/' | absolute_url }}): {{ site.data.alternatives.items.size }} alternatives to Google's apps (systems, app families, single apps, backup, assistants), with what each needs and a source for each.
 
 ## Contribute
 

@@ -75,18 +75,30 @@ description: "Open-source replacements for the apps you use every day, with one 
   </div>
 </section>
 
+{%- assign alt = site.data.alternatives.items %}
+{%- assign alt_wipe = alt | where: "wipe", true | size %}
+{%- assign alt_acct = alt | where: "account", true | size %}
+{%- assign g1 = alt | where: "status", "ended" | size %}{% assign g2 = alt | where: "status", "sold" | size %}{% assign g3 = alt | where: "status", "stalled" | size %}
+{%- assign alt_gone = g1 | plus: g2 | plus: g3 %}
+{%- assign alt_jobs = alt | where: "group", "app" | map: "job" | uniq | size %}
 <section class="section alts-section" id="why" data-recede>
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow rv">Why not something else</span>
       <h2 class="h2 rv">Others got close.<br><span class="dim">Here is the gap.</span></h2>
-      <p class="lede rv">There are good open-source apps already. We use some of them. But each way of putting a private phone together today costs you something.</p>
+      <p class="lede rv">We checked {{ alt.size }} other ways to get Google off a phone. Many are excellent, and we use some of them. Every one of them asks you to give something up.</p>
+    </div>
+    <div class="alt-stats rv" role="list" aria-label="What we found">
+      <div class="alt-stat" role="listitem"><b>{{ alt_wipe }}</b><span>make you wipe your phone or buy a new one</span></div>
+      <div class="alt-stat" role="listitem"><b>{{ alt_jobs }}</b><span>everyday jobs, and a separate app for each one</span></div>
+      <div class="alt-stat" role="listitem"><b>{{ alt_acct }}</b><span>need an account or a server before they work</span></div>
+      <div class="alt-stat" role="listitem"><b>{{ alt_gone }}</b><span>have since stopped, stalled or been sold</span></div>
     </div>
     <div class="alts">
       <div class="alt rv">
         <h3>Apps from many developers</h3>
         <p class="alt-get">The best app for each job.</p>
-        <p class="alt-cost">A different design, different menus and a different backup in every one, from people who never talk to each other.</p>
+        <p class="alt-cost">A different design, different menus and a different backup in every one, each kept alive by a separate team.</p>
       </div>
       <div class="alt rv" style="--d:0.06s">
         <h3>Fossify</h3>
@@ -104,6 +116,7 @@ description: "Open-source replacements for the apps you use every day, with one 
         <p class="alt-cost">One backup and one on-device assistant across them are on the way. Not there yet, and we say so.</p>
       </div>
     </div>
+    <a class="alt-more rv" href="{{ '/compare/' | relative_url }}">See all {{ alt.size }}, with a source for every fact <span aria-hidden="true" class="ms">arrow_forward</span></a>
   </div>
 </section>
 

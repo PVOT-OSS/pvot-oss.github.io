@@ -1,0 +1,100 @@
+---
+layout: base
+permalink: /compare/
+title: Compare
+description: "We checked 138 ways to get Google off an Android phone: systems, app families, single apps, backup tools and assistants. Here is what each one asks of you, with a source for every fact."
+seo_title: "Pvot compared with 138 alternatives to Google's apps"
+---
+{%- assign alt = site.data.alternatives.items %}
+{%- assign alt_wipe = alt | where: "wipe", true | size %}
+{%- assign alt_acct = alt | where: "account", true | size %}
+{%- assign g1 = alt | where: "status", "ended" | size %}{% assign g2 = alt | where: "status", "sold" | size %}{% assign g3 = alt | where: "status", "stalled" | size %}
+{%- assign alt_gone = g1 | plus: g2 | plus: g3 %}
+{%- assign alt_jobs = alt | where: "group", "app" | map: "job" | uniq | size %}
+{%- assign shipping = site.apps | where_exp: "a", "a.status != 'soon'" %}
+<section class="section cmp-hero">
+  <div class="wrap">
+    <span class="eyebrow">Compare</span>
+    <h1 class="h2 cmp-title" style="margin-top:18px">{{ alt.size }} ways out.<br><span class="dim">Why we built another.</span></h1>
+    <p class="lede">We looked at every way we could find to get Google off an Android phone. Many of these projects are excellent. This page is not a ranking. It shows what each one asks of you, so you can see the gap Pvot is trying to fill.</p>
+    <div class="alt-stats" role="list" aria-label="What we found">
+      <div class="alt-stat" role="listitem"><b>{{ alt_wipe }}</b><span>make you wipe your phone or buy a new one</span></div>
+      <div class="alt-stat" role="listitem"><b>{{ alt_jobs }}</b><span>everyday jobs, and a separate app for each one</span></div>
+      <div class="alt-stat" role="listitem"><b>{{ alt_acct }}</b><span>need an account or a server before they work</span></div>
+      <div class="alt-stat" role="listitem"><b>{{ alt_gone }}</b><span>have since stopped, stalled or been sold</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section cmp-gap">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow rv">The gap</span>
+      <h2 class="h2 rv" style="margin-top:20px">Nobody had<br><span class="dim">all four.</span></h2>
+      <p class="lede rv">We wanted apps that install on the phone you already have, need no account, look and work like one family, and are kept alive by one team. Some projects do three of these. We could not find one that does all four, so we started building it.</p>
+    </div>
+    <div class="settings status-list rv" role="group" aria-label="What Pvot does">
+      <div class="settings-title">Pvot</div>
+      <div class="set-row"><span class="set-ic" style="--c:var(--green)"><span class="ms">smartphone</span></span><div><b>On the phone you have</b><small>From Google Play. No unlocking, no wiping</small></div><span class="set-val good">Yes</span></div>
+      <div class="set-row"><span class="set-ic" style="--c:var(--green)"><span class="ms">person_off</span></span><div><b>No account</b><small>Nothing to sign up for, no server to run</small></div><span class="set-val good">Yes</span></div>
+      <div class="set-row"><span class="set-ic" style="--c:var(--green)"><span class="ms">palette</span></span><div><b>One design</b><small>Every app is built on PvotLib</small></div><span class="set-val good">Yes</span></div>
+      <div class="set-row"><span class="set-ic" style="--c:var(--green)"><span class="ms">groups</span></span><div><b>One team</b><small>{{ shipping.size }} apps on Google Play, all in the open</small></div><span class="set-val good">Yes</span></div>
+      <div class="set-row"><span class="set-ic" style="--c:var(--amber)"><span class="ms">cloud_sync</span></span><div><b>One backup, one assistant</b><small>Pvot Cloud and Veya are being built</small></div><span class="set-val next">Not yet</span></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="callout rv"><span class="ms" aria-hidden="true">info</span><span>Pvot does not do everything yet. Our Mail, Maps and Browser are still being built, and nothing here replaces a messenger like Signal. Until ours are ready, the apps below are good choices.</span></p>
+  </div>
+</section>
+
+<section class="section cmp-list">
+  <div class="wrap">
+    <nav class="cmp-jump" aria-label="Jump to a group">
+      {%- for g in site.data.alternatives.groups %}
+      {%- assign n = alt | where: "group", g.id | size %}
+      <a href="#{{ g.id }}">{{ g.title }} <span>{{ n }}</span></a>
+      {%- endfor %}
+    </nav>
+
+    {%- for g in site.data.alternatives.groups %}
+    {%- assign rows = alt | where: "group", g.id %}
+    <div class="cmp-group" id="{{ g.id }}">
+      <div class="cmp-group-head">
+        <h2>{{ g.title }} <span class="dim">{{ rows.size }}</span></h2>
+        <p>{{ g.lede }}</p>
+      </div>
+      <table class="cmp">
+        <thead><tr><th scope="col">Name</th><th scope="col">How you get it</th><th scope="col">Account</th><th scope="col">Status</th><th scope="col">In short</th></tr></thead>
+        <tbody>
+          {%- for a in rows %}
+          <tr>
+            <th scope="row"><a href="{{ a.url }}" target="_blank" rel="noopener nofollow">{{ a.name }}</a>{% if a.job %}<small>{{ a.job }}</small>{% endif %}</th>
+            <td data-k="Get it"><span class="{% if a.wipe %}cmp-warn{% endif %}">{{ a.get }}</span></td>
+            <td data-k="Account">{% if a.account == true %}<span class="cmp-warn">Needed</span>{% elsif a.account == "optional" %}Optional{% else %}None{% endif %}</td>
+            <td data-k="Status"><span class="cmp-status s-{{ a.status }}">{% case a.status %}{% when "active" %}Active{% when "ended" %}Ended{% when "sold" %}Sold{% when "stalled" %}Stalled{% endcase %} {{ a.when }}</span></td>
+            <td data-k="In short" class="cmp-note">{{ a.note }}</td>
+          </tr>
+          {%- endfor %}
+        </tbody>
+      </table>
+    </div>
+    {%- endfor %}
+
+    <div class="cmp-group" id="baselines">
+      <div class="cmp-group-head">
+        <h2>What we are replacing</h2>
+        <p>Not counted above. Google and Samsung set the bar for design and convenience, and that is the bar we hold ourselves to.</p>
+      </div>
+      <table class="cmp">
+        <thead><tr><th scope="col">Name</th><th scope="col">In short</th></tr></thead>
+        <tbody>
+          {%- for a in site.data.alternatives.baselines %}
+          <tr><th scope="row"><a href="{{ a.url }}" target="_blank" rel="noopener nofollow">{{ a.name }}</a></th><td class="cmp-note">{{ a.note }}</td></tr>
+          {%- endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <p class="cmp-foot">Checked on 10 December 2026. Each name links to the source we used. Projects change fast: if something here is wrong or out of date, <a href="{{ site.social.issues }}" target="_blank" rel="noopener">tell us</a> and we will fix it.</p>
+  </div>
+</section>
