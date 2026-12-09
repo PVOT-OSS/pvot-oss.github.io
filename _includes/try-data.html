@@ -1,0 +1,18 @@
+{%- comment -%} Try Pvot: the apps that open inside a phone (assets/js/try.js), used by the home page and
+  /try/. Shipping apps with portrait screenshots, plus Calculator and Clock, which are small working
+  rebuilds. Needs `shipping` assigned by the page; sets `try_slugs` ("|slug|" for each app). {%- endcomment -%}
+{%- assign try_slugs = "" -%}
+<script type="application/json" id="try-data">{
+{%- assign first = true -%}
+{%- for a in shipping -%}
+{%- assign sh = site.data.screens[a.slug] -%}
+{%- assign demo = nil -%}{%- if a.slug == 'calculator' or a.slug == 'clock' -%}{%- assign demo = a.slug -%}{%- endif -%}
+{%- assign portrait = "" | split: "" -%}
+{%- for x in sh -%}{%- if x.h > x.w -%}{%- assign portrait = portrait | push: x -%}{%- endif -%}{%- endfor -%}
+{%- if demo or portrait.size > 0 -%}
+{%- assign try_slugs = try_slugs | append: "|" | append: a.slug | append: "|" -%}
+{%- unless first %},{% endunless %}{%- assign first = false %}
+{{ a.slug | jsonify }}:{"t":{{ a.title | jsonify }},"u":{{ a.url | relative_url | jsonify }},"p":{% if a.package %}{{ "https://play.google.com/store/apps/details?id=" | append: a.package | jsonify }}{% else %}""{% endif %},"demo":{% if demo %}{{ demo | jsonify }}{% else %}null{% endif %},"s":[{%- for x in portrait -%}{"f":{{ '/assets/screens/' | append: a.slug | append: '/' | append: x.file | relative_url | jsonify }},"w":{{ x.w }},"h":{{ x.h }}}{% unless forloop.last %},{% endunless %}{%- endfor -%}]}
+{%- endif -%}
+{%- endfor %}
+}</script>

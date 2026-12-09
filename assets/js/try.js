@@ -14,7 +14,108 @@
   function ms(n, extra) { return '<span class="ms' + (extra ? ' ' + extra : '') + '" aria-hidden="true">' + n + '</span>'; }
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
 
-  // ---- The phone --------------------------------------------------------------------------
+  // ---- /try/: a whole phone on the page, launcher first ----------------------------------------
+  function deviceMode(dev) {
+    var screen = dev.querySelector('.tp-screen');
+    var launcher = screen.querySelector('.tl');
+    var win = screen.querySelector('.tp-win');
+    var app = win.querySelector('.tp-app');
+    var splash = win.querySelector('.tp-splash');
+    var folder = screen.querySelector('.tl-folder');
+    var bar = document.querySelector('.try-bar');
+    var idle = bar.querySelector('.try-idle'), active = bar.querySelector('.try-active');
+    var playBtn = bar.querySelector('.tp-play'), moreBtn = bar.querySelector('.tp-more');
+    var playMark = document.querySelector('.play-mark');
+    var cur = null;
+
+    // The launcher's own clock and date.
+    var tTime = launcher.querySelector('.tl-time'), tDate = launcher.querySelector('.tl-date'), tBar = launcher.querySelector('.tp-clock');
+    function clock() {
+      var n = new Date(), hm = n.getHours() + ':' + String(n.getMinutes()).padStart(2, '0');
+      tTime.textContent = hm; tBar.textContent = hm;
+      tDate.textContent = n.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+    }
+    clock(); setInterval(clock, 10000);
+
+    function originFrom(icon) {
+      var s = screen.getBoundingClientRect(), r = icon.getBoundingClientRect();
+      return (r.left + r.width / 2 - s.left) + 'px ' + (r.top + r.height / 2 - s.top) + 'px';
+    }
+
+    function open(slug, from) {
+      var d = DATA[slug];
+      if (!d) return false;
+      if (cur) close(true);
+      closeFolder();
+      cur = { from: from, cleanup: null };
+      var icon = from.querySelector('.app-icon');
+      splash.innerHTML = icon ? icon.outerHTML : '';
+      splash.classList.remove('gone');
+      app.innerHTML = ''; app.className = 'tp-app';
+      cur.cleanup = d.demo && DEMOS[d.demo] ? DEMOS[d.demo](app) : shots(app, d);
+
+      win.style.transformOrigin = originFrom(icon || from);
+      win.hidden = false;
+      win.getBoundingClientRect();
+      screen.classList.add('app-on');
+      setTimeout(function () { splash.classList.add('gone'); }, reduce ? 0 : 520);
+
+      bar.querySelector('.try-name b').textContent = d.t;
+      bar.querySelector('.tp-tag').textContent = d.demo ? 'Demo' : 'Screenshots';
+      playBtn.innerHTML = (playMark ? playMark.outerHTML : '') + 'Get it on Google Play';
+      playBtn.href = d.p; playBtn.hidden = !d.p;
+      moreBtn.href = d.u;
+      idle.hidden = true; active.hidden = false;
+      var focusable = app.querySelector('button, [tabindex="0"]');
+      if (focusable) focusable.focus({ preventScroll: true });
+      return true;
+    }
+
+    function close(instant) {
+      if (!cur) return;
+      var c = cur; cur = null;
+      if (c.cleanup) c.cleanup();
+      screen.classList.remove('app-on');
+      idle.hidden = false; active.hidden = true;
+      var done = function () { if (!cur) { win.hidden = true; app.innerHTML = ''; } };
+      if (instant || reduce) done(); else setTimeout(done, 380);
+      if (!instant) c.from.focus({ preventScroll: true });
+    }
+
+    function openFolder() { folder.hidden = false; folder.getBoundingClientRect(); folder.classList.add('on'); var b = folder.querySelector('button'); if (b) b.focus({ preventScroll: true }); }
+    function closeFolder() { if (folder.hidden) return; folder.classList.remove('on'); setTimeout(function () { folder.hidden = true; }, reduce ? 0 : 250); }
+
+    screen.querySelector('.tp-home').addEventListener('click', function () { if (cur) close(); else closeFolder(); });
+    bar.querySelector('.try-home').addEventListener('click', function () { close(); });
+    screen.querySelector('.tl-folder-btn').addEventListener('click', openFolder);
+    folder.addEventListener('click', function (e) {
+      if (e.target === folder) { closeFolder(); return; }
+      var b = e.target.closest('[data-soon]');
+      if (!b) return;
+      var note = folder.querySelector('.tl-note');
+      note.textContent = b.getAttribute('data-soon') + ' is being built in the open. It is not on Google Play yet.';
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if (cur) { e.preventDefault(); close(); } else if (!folder.hidden) { e.preventDefault(); closeFolder(); screen.querySelector('.tl-folder-btn').focus(); }
+    });
+    // Swipe up from the bottom edge goes home, as on the phone.
+    var y0 = null;
+    screen.addEventListener('pointerdown', function (e) { var s = screen.getBoundingClientRect(); y0 = e.clientY > s.bottom - 40 ? e.clientY : null; });
+    screen.addEventListener('pointerup', function (e) { if (y0 != null && y0 - e.clientY > 40) { if (cur) close(); else closeFolder(); } y0 = null; });
+
+    dev.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[data-try]');
+      if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (open(a.getAttribute('data-try'), a)) e.preventDefault();
+    });
+  }
+
+  var device = document.querySelector('.tp-device');
+  if (device) deviceMode(device); else overlayMode();
+
+  function overlayMode() {
+  // ---- Home page: the app opens in a phone over the page -----------------------------------
   var root = el('div', 'tp');
   root.setAttribute('role', 'dialog');
   root.setAttribute('aria-modal', 'true');
@@ -135,6 +236,8 @@
     if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     if (open(a.getAttribute('data-try'), a)) e.preventDefault();
   });
+
+  }
 
   // ---- Screenshots: full screen, swipe or tap the sides -------------------------------------
   function shots(host, d) {

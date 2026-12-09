@@ -1,0 +1,93 @@
+---
+layout: base
+permalink: /try/
+title: Try Pvot
+description: "A Pvot phone in your browser. Tap any app on the home screen to open it: Calculator and Clock work for real, and every other app shows its real screens."
+seo_title: "Try Pvot · Every app on one phone, in your browser"
+---
+{%- assign apps = site.apps | sort: "order" -%}
+{%- assign shipping = apps | where_exp: "a", "a.status != 'soon'" -%}
+{%- assign building = apps | where: "status", "soon" -%}
+{%- assign essentials = shipping | where_exp: "a", "a.essential" | sort: "essential" -%}
+{%- assign grid = shipping | where_exp: "a", "a.essential == nil" -%}
+{% include try-data.html %}
+<section class="try-page">
+  <div class="wrap try-wrap">
+    <div class="try-copy">
+      <span class="eyebrow">Try Pvot</span>
+      <h1 class="h2" style="margin-top:18px">Every app.<br><span class="dim">One phone.</span></h1>
+      <p class="lede">This is a Pvot home screen. Tap any app to open it. Calculator and Clock work for real. The others show their real screens, so you can see one design running through all of them.</p>
+
+      <div class="try-bar" aria-live="polite">
+        <div class="try-idle">
+          <p><span aria-hidden="true" class="ms">touch_app</span> Tap an app to open it. Swipe up from the bottom of the phone, or press Esc, to go home.</p>
+        </div>
+        <div class="try-active" hidden>
+          <div class="try-name"><b></b><span class="tp-tag">Demo</span></div>
+          <div class="tp-actions">
+            <a class="btn btn-solid tp-play" target="_blank" rel="noopener"></a>
+            <a class="btn btn-line tp-more">Details</a>
+            <button class="btn btn-line try-home" type="button">Home</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="try-note">{{ shipping.size }} apps are on Google Play today. This page is a demo in your browser; the real apps run on your phone, with no account and no Google Play Services.</p>
+    </div>
+
+    <div class="try-device-wrap">
+      <div class="tp-phone tp-device">
+        <div class="tp-screen">
+          <div class="tl">
+            <div class="tp-status"><span class="tp-clock"></span><span><span class="ms" aria-hidden="true">signal_wifi_4_bar</span><span class="ms" aria-hidden="true">battery_full</span></span></div>
+            <div class="tl-glance"><b class="tl-time"></b><span class="tl-date"></span></div>
+            <div class="tl-grid">
+              {%- for app in grid %}
+              {%- assign tk = "|" | append: app.slug | append: "|" %}
+              <a class="tl-app" href="{{ app.url | relative_url }}"{% if try_slugs contains tk %} data-try="{{ app.slug }}"{% endif %} aria-label="{{ app.title }}">
+                {% include app-icon.html app=app %}
+                <span>{{ app.title }}</span>
+              </a>
+              {%- endfor %}
+              <button class="tl-app tl-folder-btn" type="button" aria-label="In development: {{ building.size }} apps">
+                <span class="tl-fold" aria-hidden="true">{% for app in building limit: 4 %}{% include app-icon.html app=app %}{% endfor %}</span>
+                <span>Coming</span>
+              </button>
+            </div>
+            <div class="tl-dock">
+              {%- for app in essentials %}
+              {%- assign tk = "|" | append: app.slug | append: "|" %}
+              <a class="tl-app" href="{{ app.url | relative_url }}"{% if try_slugs contains tk %} data-try="{{ app.slug }}"{% endif %} aria-label="{{ app.title }}">
+                {% include app-icon.html app=app %}
+              </a>
+              {%- endfor %}
+            </div>
+          </div>
+
+          <div class="tl-folder" hidden role="dialog" aria-label="Apps in development">
+            <div class="tl-folder-sheet">
+              <b>In development</b>
+              <div class="tl-folder-grid">
+                {%- for app in building %}
+                <button class="tl-app" type="button" data-soon="{{ app.title }}">
+                  {% include app-icon.html app=app %}
+                  <span>{{ app.title }}</span>
+                </button>
+                {%- endfor %}
+              </div>
+              <p class="tl-note">Built in the open. Tap one to see where it stands.</p>
+            </div>
+          </div>
+
+          <div class="tp-win" hidden>
+            <div class="tp-app"></div>
+            <div class="tp-splash"></div>
+          </div>
+          <button class="tp-home" type="button" aria-label="Go to the home screen"><i></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div hidden>{% include play.html %}</div>
+<script src="{{ '/assets/js/try.js' | relative_url }}" defer></script>
