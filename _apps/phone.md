@@ -7,7 +7,8 @@ category: communication
 icon: call
 app_icon: /assets/icons/phone.svg
 accent: "#34D399"
-status: soon
+package: org.prauga.phone
+status: stable
 summary: "A quick, focused dialer rebuilt from LineageOS: T9 search, call history and statistics, screening for unknown callers, and caller lookup."
 features:
 - Fast T9 dialer

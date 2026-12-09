@@ -6,7 +6,8 @@ kind: file manager
 category: tools
 icon: folder
 accent: "#60A5FA"
-status: soon
+package: org.prauga.files
+status: stable
 summary: Browse and manage your storage with full access and no surprises. A straightforward
   file manager that stays local.
 features:
@@ -14,4 +15,5 @@ features:
 - Archive support
 - Local-first
 - Open source
+repo: PvotFiles
 ---
