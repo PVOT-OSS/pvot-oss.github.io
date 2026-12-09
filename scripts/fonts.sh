@@ -15,6 +15,7 @@ icons=$(
     grep -h '^icon:' _apps/*.md | awk '{print $2}'
     grep -rhoE 'class="ms[^"]*">[a-z0-9_]+<' --include='*.html' . --exclude-dir=_site --exclude-dir=public \
       | sed -E 's/.*>([a-z0-9_]+)</\1/'
+    grep -hoE "ms\('[a-z0-9_]+'" assets/js/try.js | sed -E "s/ms\('([a-z0-9_]+)'/\\1/"
     printf '%s\n' close menu check content_copy pause play_arrow
   } | sort -u | paste -sd, -
 )

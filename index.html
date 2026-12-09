@@ -120,12 +120,31 @@ description: "Open-source replacements for the apps you use every day, with one 
   </div>
 </section>
 
+{%- comment -%} Try Pvot: the apps that open inside a phone (assets/js/try.js). Shipping apps with
+  portrait screenshots, plus Calculator and Clock, which are small working rebuilds. {%- endcomment -%}
+{%- assign try_slugs = "" -%}
+<script type="application/json" id="try-data">{
+{%- assign first = true -%}
+{%- for a in shipping -%}
+{%- assign sh = site.data.screens[a.slug] -%}
+{%- assign demo = nil -%}{%- if a.slug == 'calculator' or a.slug == 'clock' -%}{%- assign demo = a.slug -%}{%- endif -%}
+{%- assign portrait = "" | split: "" -%}
+{%- for x in sh -%}{%- if x.h > x.w -%}{%- assign portrait = portrait | push: x -%}{%- endif -%}{%- endfor -%}
+{%- if demo or portrait.size > 0 -%}
+{%- assign try_slugs = try_slugs | append: "|" | append: a.slug | append: "|" -%}
+{%- unless first %},{% endunless %}{%- assign first = false %}
+{{ a.slug | jsonify }}:{"t":{{ a.title | jsonify }},"u":{{ a.url | relative_url | jsonify }},"p":{% if a.package %}{{ "https://play.google.com/store/apps/details?id=" | append: a.package | jsonify }}{% else %}""{% endif %},"demo":{% if demo %}{{ demo | jsonify }}{% else %}null{% endif %},"s":[{%- for x in portrait -%}{"f":{{ '/assets/screens/' | append: a.slug | append: '/' | append: x.file | relative_url | jsonify }},"w":{{ x.w }},"h":{{ x.h }}}{% unless forloop.last %},{% endunless %}{%- endfor -%}]}
+{%- endif -%}
+{%- endfor %}
+}</script>
+<script src="{{ '/assets/js/try.js' | relative_url }}" defer></script>
+
 <section class="stage apps-stage" id="apps" data-stage data-live data-seed="2.1" data-dim="0.75" data-recede>
   <div class="wrap" data-plane="0.7">
     <div class="section-head center">
       <span class="eyebrow rv">The apps</span>
       <h2 class="h2 rv">Everything you open.<br><span class="dim">Rebuilt in the open.</span></h2>
-      <p class="lede rv">{{ shipping.size }} apps are on Google Play today and {{ building.size }} more are being built in public. Lit icons are ready to install.</p>
+      <p class="lede rv">{{ shipping.size }} apps are on Google Play today and {{ building.size }} more are being built in public. Lit icons are ready to install. <strong>Tap one to try it.</strong></p>
     </div>
 
     <div class="home">
@@ -139,7 +158,7 @@ description: "Open-source replacements for the apps you use every day, with one 
 
       <div class="home-grid">
         {%- for app in rest %}
-        <a class="icon-link" data-tilt href="{{ app.url | relative_url }}" data-cat="{{ app.category }}" title="{{ app.title }}: {{ app.tagline }}">
+        <a class="icon-link" data-tilt href="{{ app.url | relative_url }}" data-cat="{{ app.category }}" title="{{ app.title }}: {{ app.tagline }}"{% assign tk = "|" | append: app.slug | append: "|" %}{% if try_slugs contains tk %} data-try="{{ app.slug }}"{% endif %}>
           {% include app-icon.html app=app %}
           <span class="icon-label">{{ app.title }}</span>
         </a>
@@ -150,7 +169,7 @@ description: "Open-source replacements for the apps you use every day, with one 
         <span class="dock-label">In the dock: the four to switch first</span>
         <div class="dock" data-glass="regular" data-glow>
           {%- for app in essentials %}
-          <a class="icon-link" data-tilt href="{{ app.url | relative_url }}" data-cat="{{ app.category }}" title="{{ app.title }}: {{ app.tagline }}">
+          <a class="icon-link" data-tilt href="{{ app.url | relative_url }}" data-cat="{{ app.category }}" title="{{ app.title }}: {{ app.tagline }}"{% assign tk = "|" | append: app.slug | append: "|" %}{% if try_slugs contains tk %} data-try="{{ app.slug }}"{% endif %}>
             {% include app-icon.html app=app %}
             <span class="icon-label">{{ app.title }}</span>
           </a>
