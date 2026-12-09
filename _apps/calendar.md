@@ -16,4 +16,7 @@ features:
 - CalDAV sync through DAVx⁵
 - Home-screen widgets
 repo: Calendar
+pitch: "Day to year views and offline calendars, or sync with the server you already use through DAVx⁵."
+essential: 4
+role: "Your calendar"
 ---

@@ -54,6 +54,18 @@ layout: base
   </div>
 </section>
 
+{%- assign shots = site.data.screens[app.slug] %}
+{%- if shots %}
+<section class="shots" aria-label="{{ app.title }} screenshots">
+  <div class="shots-rail" tabindex="0" role="group" aria-label="{{ app.title }} screenshots, scroll sideways">
+    {%- for s in shots %}
+    <img src="{{ '/assets/screens/' | append: app.slug | append: '/' | append: s.file | relative_url }}" width="{{ s.w }}" height="{{ s.h }}"
+      alt="{{ app.title }}, screen {{ forloop.index }} of {{ shots.size }}" loading="{% if forloop.index <= 3 %}eager{% else %}lazy{% endif %}" decoding="async">
+    {%- endfor %}
+  </div>
+</section>
+{%- endif %}
+
 <div class="wrap">
   <div class="app-body" style="--c:{{ category.color }}">
     <div>

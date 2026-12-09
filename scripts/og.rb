@@ -4,6 +4,7 @@
 # Renders the link-preview images (Open Graph, 1200x630) into assets/og/:
 #   default.jpg     the home page and any page without its own
 #   pvotlib.jpg     /pvotlib/
+#   cloud.jpg, veya.jpg   /cloud/ and /veya/
 #   <app>.jpg       one per app in _apps/
 #   icon-180.png, icon-512.png   the logo, for apple-touch-icon and JSON-LD
 #
@@ -95,7 +96,7 @@ foot = ->(pills) { %(<div class="foot"><div class="pills">#{pills}</div><span cl
 puts 'Rendering link previews into assets/og/'
 shoot('default', page(<<~B))
   #{brand}
-  <div><h1 class="big">Your phone.<br>Your rules.</h1><p>De-Googled, open-source Android and a full suite of apps.</p></div>
+  <div><h1 class="big">Your phone.<br>Your rules.</h1><p>The apps you use every day, rebuilt in the open. On Google Play.</p></div>
   #{foot.call('<span class="pill">Open source</span><span class="pill">No Google</span><span class="pill good">0 trackers</span>')}
 B
 
@@ -103,6 +104,18 @@ shoot('pvotlib', page(<<~B, tint: '#3B2DB8', accent: '#0F3FA8'))
   #{brand}
   <div><h1 class="big">Liquid glass,<br>for Android.</h1><p>PvotLib, the Jetpack Compose design system behind every Pvot app.</p></div>
   #{foot.call('<span class="pill">Jetpack Compose</span><span class="pill">Apache-2.0</span>')}
+B
+
+shoot('cloud', page(<<~B, tint: '#0F3FA8', accent: '#3B2DB8'))
+  #{brand}
+  <div><h1 class="big">Your data.<br>Your place.</h1><p>Pvot Cloud: encrypted backups, kept where you choose.</p></div>
+  #{foot.call('<span class="pill dev">In development</span><span class="pill">Encrypted</span><span class="pill">Open format</span>')}
+B
+
+shoot('veya', page(<<~B, tint: '#3B2DB8', accent: '#A8104F'))
+  #{brand}
+  <div><h1 class="big">Ask your phone.<br>Not a server.</h1><p>Veya: an assistant with no internet permission.</p></div>
+  #{foot.call('<span class="pill dev">In development</span><span class="pill">On device</span><span class="pill">Open source</span>')}
 B
 
 Dir[File.join(ROOT, '_apps/*.md')].sort.each do |path|

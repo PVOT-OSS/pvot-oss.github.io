@@ -1,8 +1,8 @@
 title: Pvot
 tagline: Your phone. Your rules.
 description: >-
-  Pvot is open-source, de-Googled Android: an OS and a full suite of apps,
-  drawn in real liquid glass. No trackers, no accounts, nothing phoning home.
+  Pvot rebuilds the apps you use every day in the open, with one design and no
+  Google services inside. Install them from Google Play. No trackers, no accounts.
 url: "https://pvot-oss.github.io"
 baseurl: ""
 lang: en
@@ -39,8 +39,9 @@ contact_email: "developer@prauga.com"
 # Primary nav
 nav:
   - { label: "Apps", href: "/apps/" }
+  - { label: "Cloud", href: "/cloud/" }
+  - { label: "Veya", href: "/veya/" }
   - { label: "PvotLib", href: "/pvotlib/" }
-  - { label: "About", href: "/about/" }
   - { label: "Contribute", href: "/contribute/" }
 
 exclude:

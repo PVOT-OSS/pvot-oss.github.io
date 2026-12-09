@@ -15,4 +15,7 @@ features:
 - Emoji
 - No internet access
 repo: Keyboard
+pitch: "Glide typing, clipboard and emoji. It has no internet permission, so what you type has no way out."
+essential: 3
+role: "Your keyboard"
 ---

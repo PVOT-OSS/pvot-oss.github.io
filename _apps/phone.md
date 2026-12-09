@@ -16,4 +16,7 @@ features:
 - Unknown-caller screening
 - Helplines
 repo: Phone
+pitch: "A fast T9 dialer rebuilt from LineageOS, with call history and screening for callers you do not know."
+essential: 2
+role: "Your phone app"
 ---

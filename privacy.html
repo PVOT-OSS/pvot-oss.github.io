@@ -19,8 +19,12 @@ seo_title: "Privacy · Pvot collects nothing"
     <p>
       Pvot apps are offline-first. They store your data on your device and request only the permissions
       they genuinely need to do their job. There are no ad IDs, no analytics SDKs, and no background
-      phone-home. You do not have to take our word for it: every app we ship on Google Play is scanned by
-      <a href="https://reports.exodus-privacy.eu.org/" target="_blank" rel="noopener">Exodus Privacy</a>, and each report shows zero trackers. Where an app talks to the network at all (for example, a weather forecast), it is for a
+      phone-home. You do not have to take our word for it.
+      {%- assign checked = site.apps | where: "exodus", true | sort: "order" %}
+      <a href="https://reports.exodus-privacy.eu.org/" target="_blank" rel="noopener">Exodus Privacy</a> has published reports on
+      {% for a in checked %}{% if forloop.last %}and {% endif %}<a href="https://reports.exodus-privacy.eu.org/en/reports/{{ a.package }}/latest/" target="_blank" rel="noopener">{{ a.title }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %},
+      and each shows zero trackers. Every other app is open source, so anyone can check it the same way.
+      No Pvot app uses Google Play Services. Where an app talks to the network at all (for example, a weather forecast), it is for a
       feature you asked for, and it is documented in that app's source.
     </p>
 
@@ -47,7 +51,7 @@ seo_title: "Privacy · Pvot collects nothing"
       <a href="{{ site.social.telegram }}" target="_blank" rel="noopener">Telegram</a>.
     </p>
 
-    <p class="doc-note">Last updated: November 2026.</p>
+    <p class="doc-note">Last updated: December 2026.</p>
   </div>
   </div>
 </section>

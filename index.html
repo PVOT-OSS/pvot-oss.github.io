@@ -1,16 +1,18 @@
 ---
 layout: base
-seo_title: "Pvot · De-Googled, open-source Android and apps"
+seo_title: "Pvot · Google's everyday apps, rebuilt open source"
+description: "Open-source replacements for the apps you use every day, with one design and no Google services inside. Install them from Google Play. No flashing, no wiping."
 ---
 {%- assign apps = site.apps | sort: "order" -%}
+{%- assign essentials = site.apps | where_exp: "a", "a.essential" | sort: "essential" -%}
+{%- assign rest = apps | where_exp: "a", "a.essential == nil" | where_exp: "a", "a.category != 'design'" -%}
 {%- assign shipping = apps | where_exp: "a", "a.status != 'soon'" -%}
 {%- assign building = apps | where: "status", "soon" -%}
-{%- assign appcount = apps | where_exp: "a", "a.category != 'design'" | size -%}
 
 <section class="stage hero" data-stage data-live data-recede>
   <div class="wrap hero-inner" data-plane>
     <div class="hero-top hero-meta" data-paint="rich">
-      <span class="eyebrow"><span class="dot"></span> Pvot OS. Open-source Android.</span>
+      <span class="eyebrow"><span class="dot"></span> {{ shipping.size }} apps on Google Play. All open source.</span>
       <span class="lens-hint"><span class="ms">pan_tool</span> The glass is live. Drag it over the headline.</span>
     </div>
 
@@ -25,20 +27,83 @@ seo_title: "Pvot · De-Googled, open-source Android and apps"
 
     <div class="hero-foot hero-meta">
       <p class="lede" data-paint="rich">
-        A de-Googled Android and a full suite of apps, drawn in real liquid glass.
-        <strong>No trackers. No accounts. Nothing phoning home.</strong>
+        The apps you use every day, rebuilt in the open with one design and no Google services inside.
+        <strong>Install them from Google Play. No flashing, no wiping.</strong>
       </p>
       <div class="btn-row">
-        <a class="btn btn-solid" data-paint="rich" href="{{ '/apps/' | relative_url }}">Explore the apps</a>
-        <a class="btn btn-glass" data-glass="clear" data-glass-press href="{{ '/pvotlib/' | relative_url }}">Meet PvotLib</a>
+        <a class="btn btn-solid" data-paint="rich" href="#start">Start with four apps</a>
+        <a class="btn btn-glass" data-glass="clear" data-glass-press href="{{ '/apps/' | relative_url }}">See every app</a>
       </div>
     </div>
   </div>
 </section>
 
-<section class="statement" aria-label="What Pvot is" data-recede>
+<section class="statement" aria-label="Why Pvot exists" data-recede>
   <div class="wrap">
-    <p data-words>Android, minus the part that watches you. Pvot ships <em>without Google,</em> without ad IDs, without a single tracker. What is left is <em>fast, quiet, and yours.</em></p>
+    <p data-words>I opened a page about bike tires and closed it. The next morning, a sales call about bike tires. I still do not know which app gave my number away. <em>So I started rebuilding the apps on my phone, in the open, where anyone can check every line.</em></p>
+    <p class="statement-by">Saalim Quadri, founder of Pvot</p>
+  </div>
+</section>
+
+<section class="section start" id="start" data-recede>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow rv">Start here</span>
+      <h2 class="h2 rv">Switch four apps.<br><span class="dim">They see the most of you.</span></h2>
+      <p class="lede rv">Your texts, your calls, every word you type and where you will be next week. Make these four Pvot first. Each one takes over its job on your phone, and you can switch back any time.</p>
+    </div>
+    <div class="essentials">
+      {%- for app in essentials %}
+      {%- assign cat = site.data.categories | where: "id", app.category | first %}
+      <article class="ess rv" style="--c:{{ cat.color }}; --d:{{ forloop.index0 | times: 0.06 }}s" data-tilt>
+        <a class="ess-head" href="{{ app.url | relative_url }}">
+          {% include app-icon.html app=app %}
+          <span><small>{{ app.role }}</small><b>{{ app.title }}</b></span>
+        </a>
+        <p>{{ app.pitch }}</p>
+        <div class="ess-foot">
+          <a class="btn btn-solid ess-play" href="https://play.google.com/store/apps/details?id={{ app.package }}" target="_blank" rel="noopener">{% include play.html %} Google Play</a>
+          {%- if app.exodus %}
+          <a class="ess-proof" href="https://reports.exodus-privacy.eu.org/en/reports/{{ app.package }}/latest/" target="_blank" rel="noopener"><span class="ms fill">verified_user</span> 0 trackers</a>
+          {%- else %}
+          <a class="ess-proof" href="{{ app.url | relative_url }}">Details <span class="ms">arrow_forward</span></a>
+          {%- endif %}
+        </div>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section alts-section" id="why" data-recede>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow rv">Why not something else</span>
+      <h2 class="h2 rv">Others got close.<br><span class="dim">Here is the gap.</span></h2>
+      <p class="lede rv">There are good open-source apps already. We use some of them. But each way of putting a private phone together today costs you something.</p>
+    </div>
+    <div class="alts">
+      <div class="alt rv">
+        <h3>Apps from many developers</h3>
+        <p class="alt-get">The best app for each job.</p>
+        <p class="alt-cost">A different design, different menus and a different backup in every one, from people who never talk to each other.</p>
+      </div>
+      <div class="alt rv" style="--d:0.06s">
+        <h3>Fossify</h3>
+        <p class="alt-get">Open-source apps that share one look.</p>
+        <p class="alt-cost">A classic design, and nothing that joins the apps up: no shared backup, no assistant.</p>
+      </div>
+      <div class="alt rv" style="--d:0.12s">
+        <h3>/e/OS</h3>
+        <p class="alt-get">A complete phone without Google.</p>
+        <p class="alt-cost">You buy their phone, or unlock yours and wipe it to install.</p>
+      </div>
+      <div class="alt alt-pvot rv" style="--d:0.18s">
+        <h3>Pvot</h3>
+        <p class="alt-get">Modern apps with one design, installed from Google Play on the phone you have.</p>
+        <p class="alt-cost">One backup and one on-device assistant across them are on the way. Not there yet, and we say so.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -47,7 +112,7 @@ seo_title: "Pvot · De-Googled, open-source Android and apps"
     <div class="section-head center">
       <span class="eyebrow rv">The apps</span>
       <h2 class="h2 rv">Everything you open.<br><span class="dim">Rebuilt in the open.</span></h2>
-      <p class="lede rv">{{ appcount }} first-party apps on one design system. The ones in the dock are on Google Play today, and every Exodus Privacy report so far finds zero trackers. The rest are being built right now, in public.</p>
+      <p class="lede rv">{{ shipping.size }} apps are on Google Play today and {{ building.size }} more are being built in public. Lit icons are ready to install.</p>
     </div>
 
     <div class="home">
@@ -60,7 +125,7 @@ seo_title: "Pvot · De-Googled, open-source Android and apps"
       </div>
 
       <div class="home-grid">
-        {%- for app in building %}
+        {%- for app in rest %}
         <a class="icon-link" data-tilt href="{{ app.url | relative_url }}" data-cat="{{ app.category }}" title="{{ app.title }}: {{ app.tagline }}">
           {% include app-icon.html app=app %}
           <span class="icon-label">{{ app.title }}</span>
@@ -69,9 +134,9 @@ seo_title: "Pvot · De-Googled, open-source Android and apps"
       </div>
 
       <div class="dock-wrap">
-        <span class="dock-label">In the dock: on Google Play today</span>
+        <span class="dock-label">In the dock: the four to switch first</span>
         <div class="dock" data-glass="regular" data-glow>
-          {%- for app in shipping %}
+          {%- for app in essentials %}
           <a class="icon-link" data-tilt href="{{ app.url | relative_url }}" data-cat="{{ app.category }}" title="{{ app.title }}: {{ app.tagline }}">
             {% include app-icon.html app=app %}
             <span class="icon-label">{{ app.title }}</span>
@@ -81,7 +146,7 @@ seo_title: "Pvot · De-Googled, open-source Android and apps"
       </div>
 
       <div class="home-foot">
-        <span class="legend"><i class="on"></i> Available</span>
+        <span class="legend"><i class="on"></i> On Google Play</span>
         <span class="legend"><i></i> In development</span>
         <a class="link-arrow" href="{{ '/apps/' | relative_url }}">Every app, in detail <span class="ms">arrow_forward</span></a>
       </div>
@@ -92,29 +157,33 @@ seo_title: "Pvot · De-Googled, open-source Android and apps"
 <section class="section" id="system" data-recede>
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow rv">The stack</span>
-      <h2 class="h2 rv">One team.<br><span class="dim">Top to bottom.</span></h2>
-      <p class="lede rv">Most phones are a pile of companies. Pvot is one team, from the kernel that talks to the silicon to the button you tap.</p>
+      <span class="eyebrow rv">Under every app</span>
+      <h2 class="h2 rv">One design.<br>One backup.<br><span class="dim">One assistant.</span></h2>
+      <p class="lede rv">Three open SDKs join the apps into one product. They are Apache-2.0, so any developer can build on them too, open source or not.</p>
     </div>
     <div class="stack">
-      <a class="stack-row rv" href="{{ '/apps/' | relative_url }}">
-        <span class="n">04</span><h3>Apps</h3>
-        <p>{{ appcount }} first-party apps. Offline first, no trackers, one design language.</p>
+      <a class="stack-row rv" href="{{ '/pvotlib/' | relative_url }}">
+        <span class="n">01</span>
+        <div class="stack-name"><h3>PvotLib</h3><span class="pill stable">Available</span></div>
+        <p><b>One design.</b> Every screen, sheet and button in every Pvot app comes from one library, so moving between apps feels like moving inside one.</p>
         <span class="ms">arrow_forward</span>
       </a>
-      <a class="stack-row rv" href="{{ '/pvotlib/' | relative_url }}">
-        <span class="n">03</span><h3>PvotLib</h3>
-        <p>The Compose design system. Liquid glass, motion, and every component the apps share.</p>
+      <a class="stack-row rv" href="{{ '/cloud/' | relative_url }}">
+        <span class="n">02</span>
+        <div class="stack-name"><h3>Pvot Cloud</h3><span class="pill">In development</span></div>
+        <p><b>Your data, your place.</b> Encrypted backups of your apps, kept where you choose and readable with open tools. Not another account to make.</p>
+        <span class="ms">arrow_forward</span>
+      </a>
+      <a class="stack-row rv" href="{{ '/veya/' | relative_url }}">
+        <span class="n">03</span>
+        <div class="stack-name"><h3>Veya</h3><span class="pill">In development</span></div>
+        <p><b>An assistant that stays on the phone.</b> It answers from your apps, on the device, and has no internet permission at all.</p>
         <span class="ms">arrow_forward</span>
       </a>
       <a class="stack-row rv" href="{{ site.social.github }}" target="_blank" rel="noopener">
-        <span class="n">02</span><h3>Pvot OS</h3>
-        <p>AOSP and LineageOS, de-Googled and re-themed. Your data leaves only when you send it.</p>
-        <span class="ms">arrow_outward</span>
-      </a>
-      <a class="stack-row rv" href="https://stormbreaker.squadri.me" target="_blank" rel="noopener">
-        <span class="n">01</span><h3>Kernel</h3>
-        <p>StormBreaker kernels, tuned per device by the same people who build the rest.</p>
+        <span class="n">04</span>
+        <div class="stack-name"><h3>Pvot OS</h3><span class="pill">Later</span></div>
+        <p><b>For going all the way.</b> AOSP and LineageOS without Google, with the apps built in, for people happy to flash their phone.</p>
         <span class="ms">arrow_outward</span>
       </a>
     </div>
@@ -126,33 +195,33 @@ seo_title: "Pvot · De-Googled, open-source Android and apps"
     <div>
       <span class="eyebrow rv">Privacy</span>
       <h2 class="h2 rv" style="margin-top:20px">Off by default.<br><span class="dim">And it stays off.</span></h2>
-      <p class="lede rv">Privacy is not a settings page you have to go and find. It is how Pvot is built, so the switches that matter come already flipped. Every line is public, so you never have to take our word for it.</p>
+      <p class="lede rv">Privacy is not a settings page you have to go and find. It is how every Pvot app is built. And every line is public, so you never have to take our word for it.</p>
     </div>
-    <div class="settings rv" data-tilt role="group" aria-label="Pvot defaults">
-      <div class="settings-title">Pvot defaults</div>
+    <div class="settings rv" data-tilt role="group" aria-label="Every Pvot app">
+      <div class="settings-title">Every Pvot app</div>
       <div class="set-row">
         <span class="set-ic" style="--c:var(--pink)"><span class="ms">block</span></span>
-        <div><b>Google Play Services</b><small>Not part of the system</small></div>
-        <span class="set-val">Not installed</span>
+        <div><b>Google Play Services</b><small>Not used by any Pvot app</small></div>
+        <span class="set-val">None</span>
       </div>
       <div class="set-row">
         <span class="set-ic" style="--c:var(--green)"><span class="ms">shield</span></span>
-        <div><b>Trackers</b><small>Verified by <a href="https://reports.exodus-privacy.eu.org/en/reports/org.prauga.messages/latest/" target="_blank" rel="noopener">Exodus Privacy</a>, app by app</small></div>
+        <div><b>Trackers</b><small>Checked by <a href="https://reports.exodus-privacy.eu.org/en/reports/org.prauga.messages/latest/" target="_blank" rel="noopener">Exodus Privacy</a>, app by app</small></div>
         <span class="set-val good">0</span>
       </div>
       <div class="set-row">
-        <span class="set-ic" style="--c:var(--blue)"><span class="ms">person_off</span></span>
+        <span class="set-ic" style="--c:var(--blue)"><span class="ms">wifi_off</span></span>
+        <div><b>Internet access</b><small>Only for apps that need it, like Weather</small></div>
+        <span class="set-val">If needed</span>
+      </div>
+      <div class="set-row">
+        <span class="set-ic" style="--c:var(--amber)"><span class="ms">person_off</span></span>
         <div><b>Account required</b><small>For any app, ever</small></div>
         <span class="set-val">Never</span>
       </div>
       <div class="set-row">
-        <span class="set-ic" style="--c:var(--amber)"><span class="ms">monitoring</span></span>
-        <div><b>Analytics and ad ID</b><small>Nothing to switch off</small></div>
-        <span class="mini-switch" role="img" aria-label="Off"></span>
-      </div>
-      <div class="set-row">
         <span class="set-ic"><span class="ms">code</span></span>
-        <div><b>Source code</b><small>Apache-2.0 or GPL, build it yourself</small></div>
+        <div><b>Source code</b><small>Build any app yourself</small></div>
         <span class="set-val">Public</span>
       </div>
     </div>
@@ -173,12 +242,13 @@ seo_title: "Pvot · De-Googled, open-source Android and apps"
   </div>
 </section>
 
+{%- assign first = essentials | first %}
 <section class="cta">
   <div class="wrap">
-    <h2 class="h2 rv">Ready when you are.</h2>
-    <p class="lede rv">Get the apps on Google Play today, flash the OS when it lands, or help us build the next one. Everything happens in the open.</p>
+    <h2 class="h2 rv">Switch one app today.</h2>
+    <p class="lede rv">Start with {{ first.title }}. If it is not better, uninstall it. There is nothing to wipe and no account to delete.</p>
     <div class="btn-row rv">
-      <a class="btn btn-solid" href="{{ '/apps/' | relative_url }}">See what ships</a>
+      <a class="btn btn-solid" href="https://play.google.com/store/apps/details?id={{ first.package }}" target="_blank" rel="noopener">{% include play.html %} Get {{ first.title }}</a>
       <a class="btn btn-line" href="{{ site.social.telegram }}" target="_blank" rel="noopener">Join the Telegram</a>
     </div>
   </div>

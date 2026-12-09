@@ -28,6 +28,7 @@ JEKYLL_ENV=production bundle exec jekyll build
 | `assets/js/glass.js` | PvotLib's liquid glass (`PvotGlass.kt`) ported from AGSL to WebGL, plus `PvotLiveBackground`. |
 | `assets/js/main.js` | Nav, reveals, filters, switches, sliders, the glass lab. |
 | `assets/css/main.css` | All styles. PvotLib's dark palette. |
+| `assets/screens/`, `_data/screens.yml` | App screenshots, pulled from each app repo's fastlane metadata by `python3 scripts/screens.py [app…]`. |
 | `index.html`, `apps.html`, `pvotlib.html`, `about.html`, `contribute.html`, `privacy.html` | The pages. |
 
 ### The glass

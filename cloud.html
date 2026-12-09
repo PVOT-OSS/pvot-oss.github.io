@@ -1,0 +1,110 @@
+---
+layout: base
+permalink: /cloud/
+title: Pvot Cloud
+description: "Encrypted backups of your phone and your apps, kept where you choose and readable with open tools. Pvot Cloud is in development, in the open."
+seo_title: "Pvot Cloud · Encrypted backups, kept where you choose"
+og_image: /assets/og/cloud.jpg
+---
+<section class="stage plat-hero" data-stage data-live data-seed="5.4" data-dim="0.8" data-blobs="#0F3FA8,#3B2DB8,#6FA3FF80,#00123A,#0F3FA8CC" data-recede>
+  <div class="wrap" data-plane>
+    <span class="eyebrow">Pvot Cloud <span class="pill">In development</span></span>
+    <h1 class="display" style="margin-top:18px"><span data-paint>Your data.</span><span data-paint>Your place.</span></h1>
+    <p class="lede">Encrypted backups of your phone and your apps, kept where you choose: a folder, an SD card, a USB drive. <strong>Pvot Cloud is not another account to make.</strong> Next, it connects to the services you already use, such as Nextcloud and Immich.</p>
+    <div class="btn-row">
+      <a class="btn btn-solid" href="https://github.com/PVOT-OSS/PvotCloud" target="_blank" rel="noopener"><span class="ms">code</span> Follow it on GitHub</a>
+      <a class="btn btn-glass" data-glass="clear" data-glass-press href="{{ site.social.telegram }}" target="_blank" rel="noopener"><span class="ms">notifications</span> Get told when it ships</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow rv">Where it stands</span>
+      <h2 class="h2 rv" style="margin-top:20px">What works.<br><span class="dim">What is next.</span></h2>
+      <p class="lede rv">Pvot Cloud is being built in the open. This list is kept honest: if it says today, you can build it from source and try it now.</p>
+    </div>
+    <div class="settings status-list rv" role="group" aria-label="Pvot Cloud status">
+      <div class="settings-title">Pvot Cloud</div>
+      <div class="set-row">
+        <span class="set-ic" style="--c:var(--green)"><span class="ms">key</span></span>
+        <div><b>A 12-word recovery phrase</b><small>The only key to your backups</small></div>
+        <span class="set-val good">Today</span>
+      </div>
+      <div class="set-row">
+        <span class="set-ic" style="--c:var(--green)"><span class="ms">photo_library</span></span>
+        <div><b>Photos and videos</b><small>Backed up when you ask</small></div>
+        <span class="set-val good">Today</span>
+      </div>
+      <div class="set-row">
+        <span class="set-ic" style="--c:var(--green)"><span class="ms">apps</span></span>
+        <div><b>Apps with the SDK</b><small>Backed up and restored, sign-ins included</small></div>
+        <span class="set-val good">Today</span>
+      </div>
+      <div class="set-row">
+        <span class="set-ic" style="--c:var(--amber)"><span class="ms">restore</span></span>
+        <div><b>Restore photos, contacts, calendars</b><small>And backups on a schedule</small></div>
+        <span class="set-val next">Next</span>
+      </div>
+      <div class="set-row">
+        <span class="set-ic"><span class="ms">sync</span></span>
+        <div><b>Nextcloud, Immich and others</b><small>Back up to, and bring data from, what you use</small></div>
+        <span class="set-val later">Planned</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow rv">How it works</span>
+      <h2 class="h2 rv">Locked on the phone.<br><span class="dim">Readable without us.</span></h2>
+    </div>
+    <div class="stack">
+      <div class="stack-row rv"><span class="n">01</span><h3>Encrypted first</h3><p>Every backup is encrypted on the phone with a key made from your recovery phrase. Without the phrase, a backup is noise, to us and to anyone else.</p><span></span></div>
+      <div class="stack-row rv"><span class="n">02</span><h3>Kept where you say</h3><p>You pick the place through Android's own file picker. The first version has no internet permission at all, on purpose.</p><span></span></div>
+      <div class="stack-row rv"><span class="n">03</span><h3>An open format</h3><p>Backups use restic's repository format. Open one on a computer with restic and your phrase, even if Pvot is gone.</p><span></span></div>
+      <div class="stack-row rv"><span class="n">04</span><h3>Every app, one way</h3><p>Pvot apps are adding the same SDK, so one restore will bring back your whole set of apps the way you left them, not just their icons.</p><span></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow rv">For developers</span>
+      <h2 class="h2 rv">One dependency.<br><span class="dim">Often no code.</span></h2>
+      <p class="lede rv">The Pvot Cloud SDK lets people back up and restore your app's data, sign-ins included. Your app needs no account, server or network permission. It is Apache-2.0, so closed-source apps can use it too.</p>
+    </div>
+    <div class="install">
+      <div class="install-step rv">
+        <h3>Zero code: if your app allows Android backups, this is all</h3>
+<pre class="code">dependencies {
+    <span class="f">implementation</span>(<span class="f">project</span>(<span class="s">":sdk:agent"</span>))
+}</pre>
+      </div>
+      <div class="install-step rv">
+        <h3>Or choose what to back up, and how to restore it</h3>
+<pre class="code"><span class="k">class</span> <span class="f">LedgerBackup</span> : BackupAgentConfigProvider {
+    <span class="k">override fun</span> <span class="f">backupAgentConfig</span>(context: Context) = <span class="f">backupAgent</span> {
+        schemaVersion = <span class="s">2</span>
+        <span class="f">database</span>(<span class="s">"ledger.db"</span>)
+        <span class="f">sharedPreferences</span>(<span class="s">"settings"</span>)
+        <span class="f">credentials</span>(
+            export = { vault.<span class="f">all</span>() },
+            import = { vault.<span class="f">replaceAll</span>(it) },
+        )
+        <span class="f">reEnrolOnRestore</span>(<span class="s">"Turn fingerprint unlock on again"</span>)
+    }
+}</pre>
+      </div>
+    </div>
+    <p class="callout rv"><span class="ms">construction</span><span>The SDK is not on a public Maven repository yet. Build it from the <a href="https://github.com/PVOT-OSS/PvotCloud/tree/main/sdk" target="_blank" rel="noopener">source</a>, which has four sample apps: zero code, declared data, Keystore sign-ins, and opting out.</span></p>
+    <div class="btn-row rv" style="margin-top:36px">
+      <a class="btn btn-solid" href="https://github.com/PVOT-OSS/PvotCloud/blob/main/sdk/README.md" target="_blank" rel="noopener">Read the SDK guide</a>
+      <a class="btn btn-line" href="https://github.com/PVOT-OSS/PvotCloud/tree/main/docs/adr" target="_blank" rel="noopener">Why it is built this way</a>
+    </div>
+  </div>
+</section>

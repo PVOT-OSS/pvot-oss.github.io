@@ -1,0 +1,100 @@
+---
+layout: base
+permalink: /veya/
+title: Veya
+description: "Veya is an assistant that runs entirely on your phone, with no internet permission. It answers from your apps on the device. In development, in the open."
+seo_title: "Veya · An on-device assistant for Android, with no internet permission"
+og_image: /assets/og/veya.jpg
+---
+<section class="stage plat-hero" data-stage data-live data-seed="6.8" data-dim="0.8" data-blobs="#3B2DB8,#A8104F,#8577FFB3,#0F3FA8,#3B2DB8CC" data-recede>
+  <div class="wrap" data-plane>
+    <span class="eyebrow">Veya <span class="pill">In development</span></span>
+    <h1 class="display" style="margin-top:18px"><span data-paint>Ask your phone.</span><span data-paint>Not a server.</span></h1>
+    <p class="lede">Veya is an assistant that runs entirely on your phone. Type what you want, and it answers or hands the job to an app you already have. <strong>It has no internet permission, so what you ask never leaves.</strong></p>
+    <div class="btn-row">
+      <a class="btn btn-solid" href="https://github.com/PVOT-OSS/Veya" target="_blank" rel="noopener"><span class="ms">code</span> Follow it on GitHub</a>
+      <a class="btn btn-glass" data-glass="clear" data-glass-press href="{{ site.social.telegram }}" target="_blank" rel="noopener"><span class="ms">notifications</span> Get told when it ships</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow rv">What it understands</span>
+      <h2 class="h2 rv">Commands, not chat.<br><span class="dim">Answers, not guesses.</span></h2>
+      <p class="lede rv">Veya understands requests with fast rules on the phone. When two meanings are equally likely, it asks which one you meant. A few of the things the current build does:</p>
+    </div>
+    <div class="try rv">
+      <div class="try-row"><b>Clock</b><span>wake me up at 7</span></div>
+      <div class="try-row"><b>Calendar</b><span>am I free on friday</span></div>
+      <div class="try-row"><b>People</b><span>text mom saying hi</span></div>
+      <div class="try-row"><b>Your apps</b><span>search my notes for milk</span></div>
+      <div class="try-row"><b>Places</b><span>navigate to the station</span></div>
+      <div class="try-row"><b>Maths</b><span>what's 18% of 240</span></div>
+      <div class="try-row"><b>Units</b><span>5 miles in km</span></div>
+      <div class="try-row"><b>Dates</b><span>how many days until christmas</span></div>
+    </div>
+    <p class="callout rv"><span class="ms">info</span><span>Veya opens the right app with your request filled in. It never places a call or sends a text by itself: you confirm in the app it opens.</span></p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow rv">How it stays private</span>
+      <h2 class="h2 rv">It knows your apps.<br><span class="dim">Only the ones you allow.</span></h2>
+    </div>
+    <div class="stack">
+      <div class="stack-row rv"><span class="n">01</span><h3>No internet</h3><p>Veya has no internet permission. What you type and what it reads stay on the phone, and the SDK adds no internet permission to apps either.</p><span></span></div>
+      <div class="stack-row rv"><span class="n">02</span><h3>Off until you say</h3><p>An app shows up in Veya's Integrations, but nothing is read until you turn it on and choose the most sensitive kind of data it may share.</p><span></span></div>
+      <div class="stack-row rv"><span class="n">03</span><h3>Only Veya can ask</h3><p>Apps answer only a Veya whose signing certificate they trust, through a permission no other app can hold.</p><span></span></div>
+      <div class="stack-row rv"><span class="n">04</span><h3>A model you can check</h3><p>A small learned model, about 4 MB on the phone's CPU, is in training from license-clean data only. Every result is published, the misses too.</p><span></span></div>
+    </div>
+    <div class="btn-row rv" style="margin-top:36px">
+      <a class="btn btn-line" href="https://github.com/PVOT-OSS/Veya-model" target="_blank" rel="noopener">See how the model is built</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow rv">For developers</span>
+      <h2 class="h2 rv">Teach Veya your app.<br><span class="dim">In about ten minutes.</span></h2>
+      <p class="lede rv">Describe your data and the words people use for it, and Veya can answer "what's on my shopping list". Declare actions, and "add milk to my shopping list" runs in your app. The Veya SDK is Apache-2.0, so any app can use it, open or closed.</p>
+    </div>
+    <div class="install">
+      <div class="install-step rv">
+        <h3>Share your data, and its words</h3>
+<pre class="code"><span class="k">class</span> <span class="f">ShoppingList</span> : ContextProvider {
+    <span class="k">override val</span> types = <span class="f">listOf</span>(
+        <span class="f">ContextType</span>(
+            id = <span class="s">"shopping_item"</span>,
+            label = <span class="s">"Shopping list"</span>,
+            synonyms = <span class="f">listOf</span>(<span class="s">"groceries"</span>, <span class="s">"things to buy"</span>),
+        )
+    )
+    <span class="k">override val</span> maxSensitivity = Sensitivity.PERSONAL
+    <span class="k">override fun</span> <span class="f">query</span>(query: ContextQuery) = <span class="f">items</span>(query)
+}</pre>
+      </div>
+      <div class="install-step rv">
+        <h3>Register it when your app starts</h3>
+<pre class="code"><span class="k">class</span> <span class="f">MyApplication</span> : Application() {
+    <span class="k">override fun</span> <span class="f">onCreate</span>() {
+        <span class="k">super</span>.<span class="f">onCreate</span>()
+        <span class="k">val</span> list = <span class="f">ShoppingList</span>()
+        AssistantSDK.<span class="f">registerContextProvider</span>(list)
+        AssistantSDK.<span class="f">registerActionProvider</span>(list)
+    }
+}</pre>
+      </div>
+    </div>
+    <p class="callout rv"><span class="ms">construction</span><span>The SDK is not on a public Maven repository yet, and Veya itself is not released. Build both from source; the <a href="https://github.com/PVOT-OSS/Veya-sdk" target="_blank" rel="noopener">Veya SDK</a> comes with a complete sample app.</span></p>
+    <div class="btn-row rv" style="margin-top:36px">
+      <a class="btn btn-solid" href="https://github.com/PVOT-OSS/Veya-sdk#add-veya-in-10-minutes" target="_blank" rel="noopener">Read the SDK guide</a>
+      <a class="btn btn-line" href="https://github.com/PVOT-OSS/Veya-sdk/blob/main/docs/protocol.md" target="_blank" rel="noopener">The protocol</a>
+    </div>
+  </div>
+</section>

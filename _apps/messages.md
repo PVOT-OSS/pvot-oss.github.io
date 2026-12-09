@@ -9,8 +9,7 @@ app_icon: /assets/icons/messages.svg
 accent: "#4CC2FF"
 package: org.prauga.messages
 status: stable
-summary: A fast, open-source SMS app designed to make conversations simple and effortless.
-  A continuation of QKSMS, rebuilt around privacy.
+summary: "An SMS app with scheduled sending, blocking, backups, voice messages and one-time codes picked out for you, and not a single tracker. It continues QKSMS, rebuilt around privacy."
 features:
 - Scheduled and delayed sending
 - Message backup
@@ -21,4 +20,8 @@ features:
 repo: Messages
 exodus: true
 apk: true
+pitch: "Scheduled sending, blocking and backups, without a single tracker. It continues QKSMS, rebuilt around privacy."
+essential: 1
+role: "Your SMS app"
+fdroid: "https://f-droid.org/packages/org.prauga.messages/"
 ---

@@ -3,14 +3,15 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="brand" href="{{ '/' | relative_url }}">{% include logo.html %}<span>{{ site.title }}</span></a>
-        <p>Open-source Android with nothing watching. Built in the open by Team StormBreaker and friends.</p>
+        <p>The apps you use every day, rebuilt in the open with one design and nothing watching.</p>
       </div>
       <div class="footer-col">
         <h2>Pvot</h2>
         <ul>
           <li><a href="{{ '/apps/' | relative_url }}">Apps</a></li>
+          <li><a href="{{ '/cloud/' | relative_url }}">Pvot Cloud</a></li>
+          <li><a href="{{ '/veya/' | relative_url }}">Veya</a></li>
           <li><a href="{{ '/pvotlib/' | relative_url }}">PvotLib</a></li>
-          <li><a href="{{ '/#system' | relative_url }}">The stack</a></li>
           <li><a href="{{ '/about/' | relative_url }}">About</a></li>
           <li><a href="{{ '/privacy/' | relative_url }}">Privacy</a></li>
           <li><a href="{{ '/contact/' | relative_url }}">Contact us</a></li>
@@ -36,7 +37,7 @@
       </div>
     </div>
     <div class="footer-base">
-      <span>© {{ site.time | date: "%Y" }} Pvot. Apache-2.0.</span>
+      <span>© {{ site.time | date: "%Y" }} Pvot. Open source under Apache-2.0, GPL-3.0 and AGPL-3.0.</span>
       <span>The glass on this site is PvotLib's lens shader, running in WebGL.</span>
     </div>
   </div>
