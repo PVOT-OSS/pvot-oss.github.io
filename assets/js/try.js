@@ -54,6 +54,9 @@
       app.innerHTML = ''; app.className = 'tp-app';
       cur.cleanup = d.demo && DEMOS[d.demo] ? DEMOS[d.demo](app) : shots(app, d);
 
+      // On a phone, bring the whole demo phone into view before the app grows out of its icon.
+      var b = dev.getBoundingClientRect();
+      if (b.top < 76 || b.bottom > innerHeight) window.scrollBy({ top: b.top - 80, behavior: reduce ? 'auto' : 'smooth' });
       win.style.transformOrigin = originFrom(icon || from);
       win.hidden = false;
       win.getBoundingClientRect();

@@ -675,7 +675,8 @@
         var asc = ctx.measureText('Hg').fontBoundingBoxAscent;
         if (asc == null) asc = parseFloat(cs.fontSize) * 0.92;
         var upper = cs.textTransform === 'uppercase';
-        var re = /\S+/g, m, range = document.createRange();
+        // Words split after a hyphen too, where the browser may break a line (F-Droid, on-device).
+        var re = /[^\s-]+-?|-+/g, m, range = document.createRange();
         while ((m = re.exec(text))) {
           range.setStart(node, m.index);
           range.setEnd(node, m.index + m[0].length);
