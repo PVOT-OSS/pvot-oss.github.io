@@ -96,7 +96,7 @@ foot = ->(pills) { %(<div class="foot"><div class="pills">#{pills}</div><span cl
 puts 'Rendering link previews into assets/og/'
 shoot('default', page(<<~B))
   #{brand}
-  <div><h1 class="big">Your phone.<br>Your rules.</h1><p>The apps you use every day, rebuilt in the open. On Google Play.</p></div>
+  <div><h1 class="big">Same phone.<br>No snitches.</h1><p>The apps you use every day, rebuilt to keep your secrets.</p></div>
   #{foot.call('<span class="pill">Open source</span><span class="pill">No Google</span><span class="pill good">0 trackers</span>')}
 B
 
