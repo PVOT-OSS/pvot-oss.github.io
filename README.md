@@ -1,7 +1,7 @@
 # Pvot website
 
-The website for [Pvot](https://github.com/PVOT-OSS): an open-source, AOSP-based
-Android ecosystem. Built with [Jekyll](https://jekyllrb.com/).
+The website for [Pvot](https://github.com/PVOT-OSS): open-source apps that replace
+Google's everyday Android apps, with one design. Built with [Jekyll](https://jekyllrb.com/).
 
 ## Run it locally
 

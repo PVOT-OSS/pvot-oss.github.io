@@ -3,6 +3,7 @@ order: 31
 title: CameraProbe
 tagline: See what your camera can do.
 kind: camera capability probe
+seo_title: "Pvot CameraProbe · See what your Android camera can do"
 category: tools
 icon: photo_camera
 app_icon: /assets/icons/camera-probe.svg
