@@ -1,0 +1,56 @@
+// SPDX-License-Identifier: Apache-2.0
+// The glass nav and the glass category bars.
+
+/* ---- Nav: a see-through stage, its links painted, a glass bubble over the current one ---- */
+.nav-glass > .stage-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.nav-glass.is-live > .stage-canvas { opacity: 1; }
+.nav-glass > .brand, .nav-glass > .nav-right { position: relative; z-index: 1; }
+.nav-links { z-index: 1; }
+@media (min-width: 761px) { .nav-links { position: relative; } }
+.nav-bubble {
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 0;
+  height: 40px;
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: -1;
+  background: rgba(var(--tint), 0.08);
+  transition: left 0.5s var(--spring), top 0.5s var(--spring), width 0.5s var(--spring), transform 0.35s var(--spring);
+}
+.nav-bubble.is-held { transform: scale(1.12, 1.22); }
+.nav-bubble.dragging { transition: width 0.3s var(--spring), transform 0.35s var(--spring); }
+.nav-glass:not(.is-live) .nav-bubble { display: none; }
+.nav-glass.is-live .nav-links a:hover,
+.nav-glass.is-live .nav-links a[aria-current='page'] { background: transparent; }
+.nav-glass.is-live [data-glass].nav-bubble { box-shadow: none; }
+@media (max-width: 760px) {
+  .nav-bubble { display: none !important; }
+  /* The menu drops below the bar, outside its canvas: show its links as plain text. */
+  .nav-glass.is-live .nav-links a[data-paint] { -webkit-text-fill-color: currentColor; }
+  .nav-glass.is-live .nav-links a:hover, .nav-glass.is-live .nav-links a[aria-current='page'] { background: rgba(var(--tint), 0.08); }
+}
+
+/* ---- Glass category bars: painted track and labels, a glass indicator you can drag ---- */
+.seg-glass { --fill: rgba(var(--glass-tint-deep), 0.82); box-shadow: inset 0 1px 0 rgba(var(--tint), 0.08), inset 0 0 0 1px rgba(var(--tint), 0.06); }
+.seg-glass .seg-ind { background: rgba(var(--tint), 0.15); }
+[data-stage].is-live .seg-glass .seg-ind { background: transparent; box-shadow: none; }
+.seg-glass .seg-ind.is-held { transform: scale(1.1, 1.22); }
+.seg-glass.dragging .seg-ind { transition: width 0.3s var(--spring), transform 0.35s var(--spring); }
+.seg-glass .seg-ind { transition: left 0.45s var(--spring), width 0.45s var(--spring), transform 0.35s var(--spring); }
+/* Touching the chosen label grabs the indicator instead of scrolling the row. */
+.seg-glass button[aria-selected='true'] { touch-action: none; cursor: grab; }
+.seg-glass.dragging, .seg-glass.dragging button { cursor: grabbing; }
+
+.nav-links a { -webkit-user-drag: none; user-select: none; }

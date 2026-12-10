@@ -1,0 +1,102 @@
+// SPDX-License-Identifier: Apache-2.0
+// The apps index and each app page.
+
+/* ---- Apps index -------------------------------------------------------------------------- */
+
+.page-stage { padding: 150px 0 64px; }
+.page-stage .display { font-size: clamp(60px, 9vw, 132px); }
+.page-stage .lede { margin-top: 24px; }
+.page-stage .seg { margin-top: 40px; }
+
+.cat { padding: 72px 0 8px; }
+.cat[hidden] { display: none; }
+.cat-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.cat-head h2 { margin: 0; font-size: clamp(28px, 3.2vw, 40px); font-weight: 650; letter-spacing: -0.045em; }
+.cat-head p { margin: 0; color: var(--ink-3); font-size: 15px; }
+.rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
+.row {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+.row .app-icon { width: 56px; height: 56px; border-radius: 15px; }
+.row .app-icon .ms { font-size: 28px; }
+.row b { display: block; font-size: 17px; font-weight: 600; letter-spacing: -0.02em; }
+.row .t { display: block; font-size: 14.5px; color: var(--ink-3); }
+.row:hover .app-icon { transform: scale(1.05); }
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--ink-3);
+  background: rgba(var(--tint), 0.06);
+}
+.pill.stable { color: #04210f; background: var(--green); }
+.pill.beta { color: #2a1800; background: var(--amber); }
+@media (max-width: 760px) { .rows { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- App page ---------------------------------------------------------------------------- */
+
+.app-hero { padding: 132px 0 80px; }
+/* App Store layout: the icon sits on the name's line, actions line up under the text. */
+.app-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 36px; align-items: center; }
+.app-id { min-width: 0; }
+.app-actions { margin: 30px 0 0 calc(136px + 36px); }
+.app-hero .app-icon { width: 136px; height: 136px; border-radius: 38px; }
+.app-hero .app-icon .ms { font-size: 68px; font-variation-settings: 'FILL' 0, 'wght' 300, 'opsz' 48; }
+.app-hero .app-icon.on .ms { font-variation-settings: 'FILL' 1, 'wght' 400, 'opsz' 48; }
+.app-hero h1 { margin: 10px 0 8px; font-size: clamp(52px, 8vw, 112px); font-weight: 700; letter-spacing: -0.055em; line-height: 0.92; }
+.app-hero .tagline { margin: 0; font-size: clamp(20px, 2vw, 26px); color: var(--ink-2); letter-spacing: -0.025em; }
+.app-hero .pill { margin-left: 4px; vertical-align: middle; }
+.crumb { display: inline-flex; align-items: center; gap: 2px; font-size: 14px; font-weight: 600; color: var(--ink-2); margin-bottom: 44px; }
+.crumb:hover { color: var(--ink); }
+.crumb .ms { font-size: 20px; }
+@media (max-width: 760px) {
+  .app-head { gap: 18px; }
+  .app-actions { margin: 26px 0 0; }
+  .app-hero h1 { font-size: clamp(40px, 11vw, 64px); }
+  .app-hero .tagline { font-size: 18px; }
+  .app-hero .app-icon { width: 88px; height: 88px; border-radius: 24px; }
+  .app-hero .app-icon .ms { font-size: 46px; }
+}
+/* Narrow screens (320px phones, fold cover screens, enlarged display size): a smaller icon and a
+   name that scales with the screen, so a one-word title like "Authenticator" is never cut off. */
+@media (max-width: 354px) {
+  .app-head { gap: 14px; }
+  /* The width beside the icon (screen - 2 x 18px gutter - 72px icon - 14px gap), over the
+     longest name's width in em, so it meets the 40px of wider phones at 355px. */
+  .app-hero h1 { font-size: calc((100vw - 122px) / 5.9); }
+  .app-hero .tagline { font-size: 16px; }
+  .app-hero .app-icon { width: 72px; height: 72px; border-radius: 20px; }
+  .app-hero .app-icon .ms { font-size: 38px; }
+}
+.app-body { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 96px); padding: 96px 0; }
+@media (max-width: 900px) { .app-body { grid-template-columns: minmax(0, 1fr); } }
+.app-summary { margin: 0; font-size: clamp(24px, 2.6vw, 34px); font-weight: 600; letter-spacing: -0.035em; line-height: 1.22; }
+.feature-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.feature-list li { display: flex; gap: 14px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); font-size: 17px; }
+.feature-list .ms { color: var(--c, var(--primary)); font-size: 22px; }
+.note {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-top: 28px;
+  padding: 18px 20px;
+  border-radius: 20px;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: 15px;
+}
+.note .ms { color: var(--amber); font-size: 22px; }
+.related { padding: 0 0 120px; }
+.related h2 { margin: 0 0 28px; font-size: 15px; font-weight: 600; color: var(--ink-3); }
+.related .home-grid { justify-items: start; max-width: none; }

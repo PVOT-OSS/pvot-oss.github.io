@@ -1,0 +1,21 @@
+// SPDX-License-Identifier: Apache-2.0
+
+/* ---- CTA and footer ---------------------------------------------------------------------- */
+
+.cta { padding: clamp(120px, 15vw, 200px) 0; text-align: center; }
+.cta .h2 { margin-bottom: 26px; }
+.cta .lede { margin: 0 auto 36px; }
+.cta .btn-row { justify-content: center; }
+
+.site-footer { border-top: 1px solid var(--line); padding: 64px 0 40px; font-size: 14px; color: var(--ink-3); }
+.footer-grid { display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: 40px; }
+.footer-brand .brand { color: var(--ink); }
+.footer-brand p { margin: 16px 0 0; max-width: 26em; line-height: 1.55; }
+.footer-col h2 { margin: 0 0 14px; font-size: 13px; font-weight: 600; color: var(--ink); }
+.footer-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.footer-col a:hover { color: var(--ink); }
+.footer-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); }
+@media (max-width: 760px) {
+  .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer-brand { grid-column: 1 / -1; }
+}

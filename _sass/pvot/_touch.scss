@@ -1,0 +1,13 @@
+// SPDX-License-Identifier: Apache-2.0
+// Small screens and touch, part 1. Order matters: it overrides the rules above.
+
+/* Small phones: let the big headlines scale with the screen so a line never outgrows it. */
+@media (max-width: 360px) {
+  .display, .page-stage .display, .doc-head .display, .lab .display { font-size: 13.5vw; }
+}
+
+/* Touch: with the tap highlight off, plain links dim while pressed so a tap still registers. */
+@media (hover: none) {
+  .nav-links a:active, .footer-col a:active, .sub-nav a:active, .crumb:active,
+  .link-arrow:active, .row:active, .repo:active, .stack-row:active, .icon-link:active { opacity: 0.6; }
+}

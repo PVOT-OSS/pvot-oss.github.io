@@ -1,0 +1,134 @@
+// SPDX-License-Identifier: Apache-2.0
+
+/* ---- PvotLib ----------------------------------------------------------------------------- */
+
+.lab { min-height: 100svh; padding: 132px 0 72px; display: flex; align-items: center; }
+.lab-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 48px; align-items: end; width: 100%; }
+.lab .display { font-size: clamp(54px, 8.4vw, 132px); }
+.lab .lede { margin-top: 28px; }
+.lab .btn-row { margin-top: 32px; }
+.lab .lens { left: 12%; top: 24%; }
+.install-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  height: 48px;
+  padding: 0 6px 0 18px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  background: rgba(var(--shade), 0.4);
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--ink-2);
+  overflow: hidden;
+}
+.install-chip code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.copy { flex: none; display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; color: var(--ink-2); }
+.copy:hover { background: rgba(var(--tint), 0.08); color: var(--ink); }
+.copy .ms { font-size: 18px; }
+
+.panel { border-radius: 30px; padding: 20px 20px 18px; display: grid; gap: 14px; }
+.panel h2 { margin: 0; font-size: 15px; font-weight: 650; letter-spacing: -0.01em; display: flex; justify-content: space-between; align-items: center; }
+/* Padding gives Reset a comfortable tap target; the negative margin keeps the heading's layout. */
+.panel h2 button { font-size: 13px; font-weight: 600; color: var(--primary); min-height: 32px; padding: 0 12px; margin: -6px -12px -6px 0; border-radius: 999px; }
+.panel h2 button:hover { background: rgba(133, 119, 255, 0.12); }
+.panel .seg { display: flex; width: 100%; height: 40px; padding: 3px; background: rgba(var(--shade), 0.3); }
+.panel .seg .seg-ind { top: 3px; bottom: 3px; }
+.panel .seg button { flex: 1; height: 34px; font-size: 13px; padding: 0 10px; }
+.knob { display: grid; gap: 4px; }
+.knob label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 500; color: var(--ink-2); }
+.knob output { font-family: var(--mono); font-size: 12px; color: var(--ink-3); }
+.knob input[type='range'] { width: 100%; margin: 0; accent-color: var(--primary); height: 22px; }
+.panel-note { margin: 2px 0 0; font-size: 12px; color: var(--ink-3); line-height: 1.45; }
+@media (max-width: 960px) {
+  .lab-grid { grid-template-columns: minmax(0, 1fr); }
+  .panel { max-width: 440px; }
+}
+
+.comp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 860px) { .comp-grid { grid-template-columns: minmax(0, 1fr); } }
+.comp {
+  display: grid;
+  grid-template-rows: 220px auto;
+  grid-template-columns: minmax(0, 1fr);
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.comp-demo { display: grid; place-items: center; padding: 24px; }
+.comp-info { padding: 22px 24px 24px; background: var(--surface-code); border-top: 1px solid var(--line); }
+.comp-info h3 { margin: 0 0 4px; font-family: var(--mono); font-size: 15px; font-weight: 500; letter-spacing: -0.01em; }
+.comp-info p { margin: 0 0 14px; font-size: 14.5px; color: var(--ink-3); }
+
+.code {
+  margin: 0;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: #050507;
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: #d6d3e8;
+  overflow-x: auto;
+  white-space: pre;
+  tab-size: 4;
+}
+.code .k { color: #c7a7ff; }
+.code .s { color: #8fd6a5; }
+.code .c { color: rgba(214, 211, 232, 0.62); }
+.code .f { color: #8fb8ff; }
+
+/* A PvotNavBar: glass bar, the chosen item grown into a pill. */
+.navbar { display: flex; align-items: center; gap: 4px; height: 64px; padding: 0 8px; border-radius: 32px; }
+.navbar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  min-width: 48px;
+  justify-content: center;
+  padding: 0 12px;
+  border-radius: 999px;
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.35s var(--spring), color 0.2s, padding 0.35s var(--spring);
+}
+.navbar button .lbl { display: none; }
+.navbar button[aria-selected='true'] { background: var(--primary); color: #0e0033; padding: 0 18px 0 14px; }
+.navbar button[aria-selected='true'] .lbl { display: inline; }
+.navbar button[aria-selected='true'] .ms { font-variation-settings: 'FILL' 1, 'wght' 500, 'opsz' 24; }
+
+.glass-card { width: 100%; max-width: 300px; padding: 18px 20px; border-radius: 26px; display: grid; gap: 4px; }
+.glass-card b { font-size: 17px; letter-spacing: -0.02em; }
+.glass-card span { font-size: 14px; color: var(--ink-2); }
+
+.mat-intro { padding-bottom: 0; }
+.mat-intro .section-head { margin-bottom: 0; }
+.mat-stage { padding: clamp(110px, 12vw, 170px) 0; margin-bottom: clamp(40px, 6vw, 80px); }
+.mat-wall { position: absolute; inset: 0; z-index: 0 !important; display: grid; align-content: center; overflow: hidden; pointer-events: none; user-select: none; }
+.mat-wall span {
+  display: block;
+  width: fit-content;
+  white-space: nowrap;
+  font-size: clamp(64px, 10vw, 150px);
+  font-weight: 750;
+  letter-spacing: -0.06em;
+  line-height: 0.95;
+  color: rgba(245, 245, 247, 0.9);
+}
+.mat-wall span:nth-child(4n+2) { margin-left: -6vw; color: var(--primary); }
+.mat-wall span:nth-child(4n+3) { margin-left: 8vw; color: var(--pink); }
+.mat-wall span:nth-child(4n) { margin-left: -2vw; color: var(--blue); }
+.mats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 860px) { .mats { grid-template-columns: minmax(0, 1fr); } }
+.mat { min-height: 250px; padding: 26px; border-radius: 34px; display: flex; flex-direction: column; justify-content: space-between; }
+.mat h3 { margin: 0; font-size: 26px; font-weight: 650; letter-spacing: -0.04em; }
+.mat p { margin: 6px 0 0; font-size: 15px; color: var(--ink-2); max-width: 22em; }
+.mat code { font-family: var(--mono); font-size: 12.5px; color: var(--ink-2); }
+
+.install { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.install-step h3 { margin: 0 0 12px; font-size: 15px; font-weight: 600; color: var(--ink-2); }
+@media (max-width: 860px) { .install { grid-template-columns: minmax(0, 1fr); } }

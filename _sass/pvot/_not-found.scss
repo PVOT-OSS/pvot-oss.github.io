@@ -1,0 +1,8 @@
+// SPDX-License-Identifier: Apache-2.0
+
+/* ---- 404 --------------------------------------------------------------------------------- */
+.nf { min-height: 100svh; display: flex; align-items: center; padding: 120px 0 80px; }
+.nf .display { font-size: clamp(140px, 30vw, 360px); letter-spacing: -0.07em; line-height: 0.85; margin: 18px 0 8px -0.04em; }
+.nf .lens { left: 18%; top: 50%; margin-top: -86px; }
+.nf .lede { margin-bottom: 32px; }
+@media (max-width: 760px) { .nf .lens { left: 10%; margin-top: -56px; } }

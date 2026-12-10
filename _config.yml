@@ -21,8 +21,10 @@ plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
 
+# Styles: assets/css/main.scss pulls in _sass/pvot/, in cascade order.
 sass:
   style: compressed
+  sourcemap: never
 
 # Social links, read across the site as site.social.*
 social:

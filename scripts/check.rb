@@ -12,6 +12,7 @@
 #           is (a quoted submission, a third party's name) in <!-- lint:off --> ... <!-- lint:on -->
 #   budget  CSS, JS and image sizes over budget
 #   dates   a `review_by:` date in _data/*.yml that has passed: the text around it is probably stale
+#   styles  white or black overlays written as raw rgba() in _sass/pvot/ instead of var(--tint) / var(--shade)
 
 require "yaml"
 require "date"
@@ -19,7 +20,7 @@ require "set"
 require "cgi"
 
 ROOT = File.expand_path("..", __dir__)
-SITE = File.join(ROOT, "_site")
+SITE = ENV["SITE_DIR"] || File.join(ROOT, "_site")
 CONFIG = YAML.safe_load_file(File.join(ROOT, "_config.yml"), permitted_classes: [Date])
 BASEURL = (CONFIG["baseurl"] || "").chomp("/")
 
@@ -218,8 +219,23 @@ def check_dates
   end
 end
 
+# ---- styles -------------------------------------------------------------------------------
+# Overlays go through the theme tokens, so a light theme only changes _tokens.scss.
+# _try.scss is exempt: the Try Pvot phone is a device and stays dark in every theme.
+def check_styles
+  Dir[File.join(ROOT, "_sass", "pvot", "*.scss")].each do |f|
+    name = File.basename(f)
+    next if %w[_tokens.scss _try.scss].include?(name)
+    File.foreach(f).with_index(1) do |line, n|
+      if line =~ /rgba\(\s*(255\s*,\s*255\s*,\s*255|0\s*,\s*0\s*,\s*0)\s*,/
+        fail!(:styles, "_sass/pvot/#{name}:#{n}: use rgba(var(--#{$1.start_with?('255') ? 'tint' : 'shade'}), …) instead of rgba(#{$1.gsub(/\s/, '')}, …)")
+      end
+    end
+  end
+end
+
 # ---- run ------------------------------------------------------------------------------------
-ALL = %w[data links copy budget dates].freeze
+ALL = %w[data links copy budget dates styles].freeze
 want = ARGV.empty? ? ALL : ARGV
 abort "Build the site first: bundle exec jekyll build" if (want & %w[links copy budget]).any? && !File.directory?(SITE)
 want.each { |g| send("check_#{g}") }

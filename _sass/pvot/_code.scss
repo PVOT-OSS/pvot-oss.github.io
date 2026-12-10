@@ -1,0 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Code blocks: they scroll sideways, so they take keyboard focus and show it.
+
+/* Code blocks scroll sideways, so they take keyboard focus (tabindex="0") and show it. */
+pre.code:focus-visible, .install-step pre:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }

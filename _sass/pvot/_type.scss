@@ -1,0 +1,35 @@
+// SPDX-License-Identifier: Apache-2.0
+
+/* ---- Type ------------------------------------------------------------------------------- */
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ink-2);
+}
+.app-eyebrow { flex-wrap: wrap; row-gap: 6px; }
+.eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); }
+
+.display {
+  margin: 0;
+  font-weight: 700;
+  font-size: clamp(56px, 11.4vw, 176px);
+  line-height: 0.9;
+  letter-spacing: -0.058em;
+}
+.display > span { display: block; width: fit-content; white-space: nowrap; padding-bottom: 0.06em; }
+
+.h2 {
+  margin: 0;
+  font-weight: 700;
+  font-size: clamp(38px, 5.6vw, 80px);
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+}
+.h2 .dim, .display .dim { color: var(--ink-3); }
+.lede { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.5; color: var(--ink-2); letter-spacing: -0.017em; max-width: 34em; margin: 0; }
+.lede strong { color: var(--ink); font-weight: 600; }

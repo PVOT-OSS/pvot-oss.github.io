@@ -1,0 +1,30 @@
+// SPDX-License-Identifier: Apache-2.0
+
+/* ---- App page: screenshots, a sideways rail that starts in line with the page's text ------- */
+
+.shots { padding-top: 8px; }
+.shots-rail {
+  --edge: max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter)));
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--edge);
+  padding: 4px var(--edge) 20px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-2) transparent;
+}
+.shots-rail:focus-visible { outline-offset: -2px; border-radius: 0; }
+.shots-rail img {
+  flex: none;
+  height: clamp(380px, 46vw, 560px);
+  width: auto;
+  border-radius: 24px;
+  background: var(--surface-2);
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
+  box-shadow: 0 24px 48px rgba(var(--shade), 0.45);
+  scroll-snap-align: start;
+}
+@media (max-width: 560px) { .shots-rail { gap: 12px; } .shots-rail img { height: 420px; border-radius: 20px; } }

@@ -1,0 +1,56 @@
+// SPDX-License-Identifier: Apache-2.0
+
+/* ---- Alternatives: the numbers on the home page, and the /compare/ page --------------------- */
+
+.alt-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 8px 0 40px; }
+.alt-stat { display: grid; gap: 6px; align-content: start; }
+.alt-stat b { font-size: clamp(40px, 5vw, 64px); font-weight: 700; letter-spacing: -0.05em; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
+.alt-stat span { color: var(--ink-3); font-size: 15px; line-height: 1.45; max-width: 22ch; }
+@media (max-width: 860px) { .alt-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; } }
+.alt-more { display: inline-flex; align-items: center; gap: 6px; margin-top: 28px; color: var(--primary); font-weight: 600; font-size: 16px; text-decoration: none; }
+.alt-more:hover { text-decoration: underline; text-underline-offset: 4px; }
+.alt-more .ms { font-size: 20px; transition: transform 0.2s ease; }
+.alt-more:hover .ms { transform: translateX(3px); }
+
+.cmp-hero { padding: 150px 0 40px; }
+.cmp-hero .lede { max-width: 720px; margin-bottom: 48px; }
+.cmp-gap { padding-top: 0; }
+.cmp-jump { position: sticky; top: 76px; z-index: 5; display: flex; gap: 8px; overflow-x: auto; padding: 10px 0; margin-bottom: 24px; background: var(--bg); box-shadow: 0 14px 18px -6px var(--bg); scrollbar-width: none; }
+.cmp-jump a { flex: none; display: inline-flex; gap: 8px; align-items: center; height: 36px; padding: 0 14px; border-radius: 999px; background: var(--surface-2); color: var(--ink-2); font-size: 14px; font-weight: 600; text-decoration: none; }
+.cmp-jump a span { color: var(--ink-3); font-weight: 500; }
+.cmp-jump a:hover { color: var(--ink); }
+.cmp-group { padding-top: 40px; scroll-margin-top: 130px; }
+.cmp-group-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 24px; align-items: end; margin-bottom: 16px; }
+.cmp-group-head h2 { margin: 0; font-size: clamp(26px, 3vw, 34px); font-weight: 650; letter-spacing: -0.035em; }
+.cmp-group-head h2 .dim { color: var(--ink-3); font-weight: 500; }
+.cmp-group-head p { margin: 0; color: var(--ink-3); font-size: 15.5px; line-height: 1.5; }
+.cmp { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.45; }
+.cmp thead th { text-align: left; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-3); padding: 10px 16px 10px 0; border-bottom: 1px solid var(--line); }
+.cmp tbody th, .cmp td { text-align: left; vertical-align: top; padding: 14px 16px 14px 0; border-bottom: 1px solid var(--line); color: var(--ink-2); }
+.cmp tbody th { font-weight: 600; width: 22%; }
+.cmp tbody th a { color: var(--ink); text-decoration: none; }
+.cmp tbody th a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.cmp tbody th small { display: block; color: var(--ink-3); font-weight: 500; font-size: 13px; margin-top: 2px; }
+.cmp td:nth-child(2) { width: 18%; }
+.cmp td:nth-child(3) { width: 9%; white-space: nowrap; }
+.cmp td:nth-child(4) { width: 12%; white-space: nowrap; }
+.cmp-note { color: var(--ink-3) !important; }
+.cmp-warn { color: var(--amber); }
+.cmp-status::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 7px; vertical-align: 1px; background: var(--green); }
+.cmp-status.s-stalled::before { background: var(--amber); }
+.cmp-status.s-ended::before, .cmp-status.s-sold::before { background: var(--ink-3); }
+.cmp-foot { margin-top: 40px; color: var(--ink-3); font-size: 14.5px; }
+.cmp-foot a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 860px) {
+  .cmp-group-head { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .cmp thead { display: none; }
+  .cmp, .cmp tbody, .cmp tr { display: block; }
+  .cmp tr { padding: 14px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: auto auto; gap: 6px 16px; justify-content: start; }
+  .cmp tbody th, .cmp td { display: block; width: auto !important; padding: 0; border: 0; white-space: normal !important; }
+  .cmp tbody th, .cmp td.cmp-note { grid-column: 1 / -1; }
+  .cmp td[data-k="Get it"] { grid-column: 1 / -1; }
+  .cmp td[data-k]::before { content: attr(data-k) ": "; color: var(--ink-3); }
+  .cmp td.cmp-note::before { content: none; }
+}
+.cmp-title + .lede { margin-top: 24px; }
+@media (max-width: 860px) { .cmp tr { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); } }

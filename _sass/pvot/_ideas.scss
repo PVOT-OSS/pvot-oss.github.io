@@ -1,0 +1,52 @@
+// SPDX-License-Identifier: Apache-2.0
+
+/* ---- Project ideas (/contribute/ideas/) ------------------------------------------------ */
+.idea-how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 40px; }
+.idea-how > div { display: grid; gap: 6px; padding: 20px 22px; border-radius: 22px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); }
+.idea-how .ms { color: var(--primary); font-size: 24px; }
+.idea-how b { font-size: 17px; font-weight: 600; }
+.idea-how small { color: var(--ink-3); font-size: 15px; line-height: 1.45; }
+.idea-how a, .idea-own a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.idea-jump { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 56px; }
+.idea-jump a { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; font-size: 14px; color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line); transition: background 0.2s, color 0.2s; }
+.idea-jump a:hover { color: var(--ink); background: rgba(var(--tint), 0.06); }
+.idea-jump span { color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.idea-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 24px; }
+.idea { display: flex; flex-direction: column; gap: 10px; padding: 22px 24px; border-radius: 22px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); scroll-margin-top: 96px; }
+.idea h3 { margin: 0; font-size: 20px; font-weight: 620; letter-spacing: -0.02em; line-height: 1.25; }
+.idea > p { margin: 0; color: var(--ink-2); font-size: 15px; line-height: 1.5; }
+.idea-tags { display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; }
+.idea-tags span { padding: 3px 10px; border-radius: 999px; color: var(--ink-3); box-shadow: inset 0 0 0 1px var(--line); }
+.idea-tags .idea-level { --c: var(--green); color: var(--c); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 45%, transparent); }
+.idea-level[data-level='intermediate'] { --c: var(--amber); }
+.idea-level[data-level='advanced'] { --c: var(--pink); }
+.idea dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 4px 0 0; font-size: 14px; }
+.idea dt { color: var(--ink-3); }
+.idea dd { margin: 0; color: var(--ink-2); }
+.idea-repo { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 8px; font-family: var(--mono); font-size: 14px; color: var(--ink-2); width: fit-content; }
+.idea-repo .ms { font-size: 17px; color: var(--ink-3); }
+a.idea-repo:hover { color: var(--ink); }
+.idea-own { max-width: 68ch; margin: 24px 0 0; color: var(--ink-2); font-size: 16px; line-height: 1.55; }
+.repo-group[id] { scroll-margin-top: 130px; }
+@media (max-width: 860px) { .idea-how, .idea-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Winter of Code submissions on /contribute/ideas/: the same .idea cards, with the full text folded */
+.cat-head p a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
+.idea-level[data-level='new'] { --c: var(--primary); }
+.idea-level[data-level='all'] { --c: var(--blue); }
+.idea-more summary { display: inline-flex; align-items: center; gap: 4px; width: fit-content; font-size: 14px; color: var(--ink-2); cursor: pointer; list-style: none; border-radius: 8px; }
+.idea-more summary::-webkit-details-marker { display: none; }
+.idea-more summary:hover { color: var(--ink); }
+.idea-more summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.idea-more summary .ms { font-size: 18px; color: var(--ink-3); transition: transform 0.3s var(--ease); }
+.idea-more[open] summary .ms { transform: rotate(180deg); }
+.idea-more-body { margin-top: 10px; color: var(--ink-2); font-size: 15px; line-height: 1.5; }
+.idea-more-body h4 { margin: 14px 0 6px; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-3); }
+.idea-more-body h4:first-child { margin-top: 0; }
+.idea-more-body p { margin: 0 0 10px; }
+.idea-more-body ul { margin: 0 0 10px; padding-left: 20px; }
+.idea-more-body li { margin-bottom: 6px; }
+.idea-more-body li b { color: var(--ink); font-weight: 600; }
+.idea-foot { display: grid; gap: 10px; margin-top: auto; padding-top: 4px; }
+.idea-links { display: flex; flex-wrap: wrap; gap: 0 18px; }
+.idea-links .idea-repo { margin-top: 0; }

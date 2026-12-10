@@ -1,0 +1,32 @@
+// SPDX-License-Identifier: Apache-2.0
+
+/* ---- Buttons ----------------------------------------------------------------------------- */
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  transition: transform 0.35s var(--spring), background 0.2s, color 0.2s, opacity 0.2s;
+}
+.btn:active { transform: scale(0.97); }
+.btn .ms { font-size: 20px; }
+.btn-solid { background: var(--ink); color: var(--on-ink); }
+.btn-solid:hover { background: var(--ink-bright); }
+.btn-glass { color: var(--ink); }
+.btn-glass.is-held { transform: scale(1.04); }
+.btn-line { box-shadow: inset 0 0 0 1px var(--line-2); color: var(--ink); }
+.btn-line:hover { background: rgba(var(--tint), 0.06); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.link-arrow { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; color: var(--primary); }
+.link-arrow .ms { font-size: 20px; transition: transform 0.3s var(--ease); }
+.link-arrow:hover .ms { transform: translateX(3px); }

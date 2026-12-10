@@ -1,0 +1,13 @@
+// SPDX-License-Identifier: Apache-2.0
+
+/* ---- Reveal ------------------------------------------------------------------------------ */
+
+.rv { opacity: 0; transform: translateY(36px) scale(0.965); transform-origin: 50% 100%; transition: opacity 0.9s var(--ease), transform 1s var(--ease), filter 0.9s var(--ease); transition-delay: var(--d, 0s); }
+@media (hover: hover) and (pointer: fine) { .rv:not(.in) { filter: blur(6px); } }
+.rv.in { opacity: 1; transform: none; }
+html:not(.js) .rv { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .rv { opacity: 1; transform: none; transition: none; }
+  .hero-line, .hero-meta { animation: none; }
+  html { scroll-behavior: auto; }
+}

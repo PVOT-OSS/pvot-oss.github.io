@@ -1,0 +1,57 @@
+// SPDX-License-Identifier: Apache-2.0
+// Text pages (privacy, about, contact), the store badge and Exodus proof.
+
+/* ---- Text pages -------------------------------------------------------------------------- */
+
+.doc-head { padding: 168px 0 64px; border-bottom: 1px solid var(--line); }
+.doc-head .display { font-size: clamp(52px, 8vw, 116px); }
+.doc-head .lede { margin-top: 26px; }
+.doc { padding: 72px 0 140px; }
+.doc-body { max-width: 720px; }
+.doc-body h2 { margin: 64px 0 16px; font-size: 30px; font-weight: 650; letter-spacing: -0.04em; line-height: 1.1; }
+.doc-body h2:first-child { margin-top: 0; }
+.doc-body p, .doc-body li { color: var(--ink-2); font-size: 18px; line-height: 1.65; }
+.doc-body p { margin: 0 0 18px; }
+.doc-body a { color: var(--ink); text-decoration: underline; text-decoration-color: rgba(133, 119, 255, 0.6); text-underline-offset: 3px; }
+.doc-body a:hover { text-decoration-color: var(--primary); }
+.doc-body ul { margin: 0 0 18px; padding-left: 0; list-style: none; }
+.doc-body li { position: relative; padding-left: 22px; margin-bottom: 10px; }
+.doc-body li::before { content: ''; position: absolute; left: 2px; top: 0.72em; width: 6px; height: 6px; border-radius: 50%; background: var(--primary); }
+.doc-body strong { color: var(--ink); font-weight: 600; }
+.doc-note { margin-top: 48px !important; padding-top: 20px; border-top: 1px solid var(--line); font-size: 15px !important; color: var(--ink-3) !important; }
+
+.help-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 8px 0 24px; }
+@media (max-width: 640px) { .help-grid { grid-template-columns: minmax(0, 1fr); } }
+.doc-body .help-card {
+  display: grid;
+  gap: 8px;
+  padding: 22px;
+  border-radius: 24px;
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  text-decoration: none;
+  transition: background 0.2s, transform 0.4s var(--spring);
+}
+.doc-body .help-card:hover { background: var(--surface-3); transform: translateY(-3px); }
+.help-card .ms { color: var(--primary); font-size: 26px; }
+.help-card h3 { margin: 4px 0 0; font-size: 18px; font-weight: 650; letter-spacing: -0.025em; color: var(--ink); }
+.doc-body .help-card p { margin: 0; font-size: 15px; line-height: 1.5; }
+
+/* ---- Store and Exodus -------------------------------------------------------------------- */
+.play-mark { width: auto; height: auto; font-size: 20px; }
+.exodus {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 22px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-2);
+  transition: color 0.2s;
+}
+.exodus .ms { font-size: 18px; color: var(--green); }
+.exodus .ms:last-child { font-size: 16px; color: var(--ink-3); }
+.exodus:hover { color: var(--ink); }
+
+.set-row small a { color: var(--ink-2); text-decoration: underline; text-decoration-color: rgba(var(--tint), 0.25); text-underline-offset: 2px; }
+.set-row small a:hover { color: var(--ink); }

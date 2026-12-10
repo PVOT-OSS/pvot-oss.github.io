@@ -1,0 +1,54 @@
+// SPDX-License-Identifier: Apache-2.0
+// Design tokens: PvotLib colors, type, motion, depth, layout. Every color belongs here.
+
+:root {
+  /* Theme roles. A light theme overrides these in one place; nothing below hard-codes them.
+     --tint is light laid over the page (lines, hovers, rims), --shade is shadow. Both are RGB
+     channels, used as rgba(var(--tint), 0.06). */
+  --tint: 255, 255, 255;
+  --shade: 0, 0, 0;
+  --on-ink: #000;            /* text on --ink fills: solid buttons, the current tab, the skip link */
+  --ink-bright: #fff;        /* --ink fills when hovered, selected text */
+  --stage-bg: #000;          /* under the live background, before WebGL draws */
+  --frost: 22, 22, 28;       /* the nav and its menu, as CSS frost */
+  --frost-deep: 18, 18, 24;
+  --glass-tint: 35, 31, 54;  /* regular and thick glass without the shader */
+  --glass-tint-deep: 22, 20, 34;
+  --surface-code: rgba(5, 5, 8, 0.86);
+  --tile-off: linear-gradient(180deg, #25252b, #141418);        /* an app icon not out yet */
+  --tile-off-legend: linear-gradient(180deg, #2a2a30, #141418);
+  /* The Try Pvot phone (_try.scss) keeps its own colors: it is a device, dark in every theme. */
+
+  --bg: #000;
+  --ink: #f5f5f7;
+  --ink-2: rgba(245, 245, 247, 0.66);
+  --ink-3: rgba(245, 245, 247, 0.52);
+  --line: rgba(var(--tint), 0.09);
+  --line-2: rgba(var(--tint), 0.14);
+  --surface: #0b0b0e;
+  --surface-2: #131317;
+  --surface-3: #1b1b20;
+
+  --primary: #8577ff;      /* PvotPrimaryDark */
+  --primary-deep: #6b66ff; /* the launcher */
+  --pink: #ff6ba6;         /* PvotTertiaryDark */
+  --blue: #6fa3ff;         /* PvotSecondaryDark */
+  --green: #5fd48a;        /* PvotSuccessDark */
+  --amber: #f5c451;        /* PvotWarningDark */
+  --lavender: #e4e0ff;     /* PvotOnPrimaryContainerDark */
+
+  --font: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --spring: cubic-bezier(0.3, 1.4, 0.5, 1);
+  --wrap: 1200px;
+
+  /* Depth: a lit top edge and three elevations. Shadows are layered (contact, near, far) the way
+     light falls off a raised surface, not one flat blur. */
+  --rim: inset 0 1px 0 rgba(var(--tint), 0.08), inset 0 0 0 1px rgba(var(--tint), 0.045);
+  --e1: 0 1px 1px rgba(var(--shade), 0.4), 0 6px 14px -6px rgba(var(--shade), 0.6);
+  --e2: 0 1px 1px rgba(var(--shade), 0.4), 0 12px 28px -10px rgba(var(--shade), 0.65), 0 36px 70px -30px rgba(var(--shade), 0.6);
+  --e3: 0 2px 2px rgba(var(--shade), 0.35), 0 22px 44px -14px rgba(var(--shade), 0.7), 0 70px 120px -40px rgba(var(--shade), 0.65);
+  --gutter: 24px;
+}
+@media (max-width: 560px) { :root { --gutter: 18px; } }

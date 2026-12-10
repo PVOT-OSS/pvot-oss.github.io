@@ -50,7 +50,7 @@ node scripts/audit.mjs     # every page in headless Chrome at 320, 360, 390 and 
 | `assets/js/glass.js` | PvotLib's liquid glass (`PvotGlass.kt`) ported from AGSL to WebGL, plus `PvotLiveBackground`. |
 | `assets/js/main.js` | Nav, reveals, filters, switches, sliders, the glass lab. |
 | `assets/js/try.js` | Try Pvot: on `/try/` (`try.html`) a whole phone with a launcher; on the home page, tapping an app opens it in a phone over the page. Both read `_includes/try-data.html`. Apps with screenshots show them; Calculator and Clock are small working rebuilds. Icon names it uses are written as `ms('name')` for `scripts/fonts.sh`. |
-| `assets/css/main.css` | All styles. PvotLib's dark palette. |
+| `assets/css/main.scss`, `_sass/pvot/` | All styles, one partial per part of the site, compiled into `/assets/css/main.css`. `main.scss` lists them in cascade order: a later partial overrides an earlier one, so add new ones in the right place. Colors are tokens in `_sass/pvot/_tokens.scss` (PvotLib's dark palette); white and black overlays are written `rgba(var(--tint), 0.06)` and `rgba(var(--shade), 0.4)`, so a light theme only changes the tokens. The Try Pvot phone (`_try.scss`) keeps its own colors on purpose. |
 | `assets/screens/`, `_data/screens.yml` | App screenshots, pulled from each app repo's fastlane metadata by `python3 scripts/screens.py [app…]`. |
 | `index.html`, `apps.html`, `pvotlib.html`, `about.html`, `contribute.html`, `privacy.html` | The pages. |
 
@@ -82,7 +82,7 @@ The site is built in layers. Mark them in markup and `main.js` does the motion:
 - `data-recede` on a section: it sinks back (scale, fade, rounded corners) as it scrolls away.
 - `data-tilt` on a card, `.icon-link` or `.row`: it leans toward the pointer and catches a sheen.
 - Text and cards outside glass sections arrive from depth automatically (`.rv`); elevation comes
-  from the `--rim` and `--e1`..`--e3` tokens in `main.css`.
+  from the `--rim` and `--e1`..`--e3` tokens in `_sass/pvot/_tokens.scss`.
 
 ### Adding or updating an app
 
