@@ -1738,6 +1738,7 @@ a.idea-repo:hover { color: var(--ink); }
 /* Winter of Code submissions on /contribute/ideas/: the same .idea cards, with the full text folded */
 .cat-head p a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
 .idea-level[data-level='new'] { --c: var(--primary); }
+.idea-level[data-level='all'] { --c: var(--blue); }
 .idea-more summary { display: inline-flex; align-items: center; gap: 4px; width: fit-content; font-size: 14px; color: var(--ink-2); cursor: pointer; list-style: none; border-radius: 8px; }
 .idea-more summary::-webkit-details-marker { display: none; }
 .idea-more summary:hover { color: var(--ink); }

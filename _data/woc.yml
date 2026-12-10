@@ -1,11 +1,15 @@
 # Projects submitted to Point Blank Winter of Code 2026, shown on /contribute/ideas/.
 # The text is exactly what was submitted (British spelling included). Do not edit it without
-# also changing the submission.
+# also changing the submission. level, size and mentors are ours, not part of the submission.
+#   level: beginner | intermediate | advanced | all   size: small | medium | large (as in ideas.yml)
 program: "Point Blank Winter of Code 2026"
 program_url: "https://pointblank.club/woc/"
 
 projects:
   - name: "Pvot Messages"
+    level: beginner
+    size: medium
+    mentors: [Saalim Quadri]
     links: [{ t: "PVOT-OSS/Messages", u: "https://github.com/PVOT-OSS/Messages" }]
     about:
       - "Pvot Messages is an open-source Android SMS and MMS messaging application designed to provide a modern, reliable, and privacy-respecting alternative to the stock messaging applications shipped by device manufacturers."
@@ -22,6 +26,9 @@ projects:
     outcome: "A successful outcome would be a more reliable messaging application, meaningful improvements merged into the main codebase, stronger automated test coverage, and contributors capable of independently understanding and maintaining parts of the application."
 
   - name: "PvotLib"
+    level: intermediate
+    size: medium
+    mentors: [Saalim Quadri]
     links: [{ t: "PVOT-OSS/PvotLib", u: "https://github.com/PVOT-OSS/PvotLib" }]
     about:
       - "PvotLib is a shared Android development library within the PVOT OSS ecosystem."
@@ -38,6 +45,9 @@ projects:
       - ["Developer experience", "Improving dependency management, release processes, and integration with Gradle-based Android projects."]
 
   - name: "Veya"
+    level: advanced
+    size: large
+    mentors: [Saalim Quadri]
     links: [{ t: "PVOT-OSS/Veya", u: "https://github.com/PVOT-OSS/Veya" }]
     about:
       - "Veya is an open-source initiative to build a privacy-oriented personal assistant with an emphasis on on-device intelligence."
@@ -53,6 +63,9 @@ projects:
       - ["Testing and benchmarking", "Establishing reproducible tests for inference, context processing, performance, and resource consumption."]
 
   - name: "PVOT OSS Ecosystem"
+    level: all
+    size: large
+    mentors: [Saalim Quadri]
     links:
       - { t: "github.com/PVOT-OSS", u: "https://github.com/PVOT-OSS" }
       - { t: "pvot-oss.github.io", u: "https://pvot-oss.github.io/" }
@@ -72,12 +85,18 @@ projects:
       - ["Community building", "Encouraging contributors to take ownership of individual applications and participate in long-term maintenance."]
 
   - name: "PvotCloud"
+    level: advanced
+    size: large
+    mentors: [Saalim Quadri]
     links: [{ t: "PVOT-OSS/PvotCloud", u: "https://github.com/PVOT-OSS/PvotCloud" }]
     about:
       - "PvotCloud is an initiative within the PVOT OSS ecosystem focused on building privacy-oriented cloud infrastructure and services."
       - "The broader objective is to explore user-controlled alternatives to conventional cloud ecosystems, enabling users to manage their data and access services without being locked into a particular technology provider."
 
   - name: "Pvot Camera"
+    level: intermediate
+    size: large
+    mentors: [Saalim Quadri]
     links: [{ t: "PVOT-OSS/Camera", u: "https://github.com/PVOT-OSS/Camera" }]
     about:
       - "Android devices vary considerably in their camera capabilities, sensor configurations, image processing pipelines, and vendor-specific implementations. A major challenge in developing a camera application is providing a consistent experience while accounting for these hardware differences."
@@ -93,7 +112,11 @@ projects:
       - ["Documentation", "Providing clear guidelines for contributors working on device-specific functionality."]
 
   - name: "Open AICore"
+    level: advanced
+    size: large
+    mentors: [Saalim Quadri]
     new: true
+    links: [{ t: "PVOT-OSS/OpenAICore", u: "https://github.com/PVOT-OSS/OpenAICore" }]
     about:
       - "Open AICore is a planned open-source on-device AI runtime for Android, an open alternative to Google's closed AICore service. Apps would get one shared, local service for running models instead of each app bundling its own. Inference runs on the GPU through Vulkan compute, so it works across GPU vendors without relying on vendor-specific accelerators. It will be the engine behind Veya, and any app will be able to use it."
       - "It is a new project. Its users will be Android developers who want local AI without a cloud API, and the people who use their apps."

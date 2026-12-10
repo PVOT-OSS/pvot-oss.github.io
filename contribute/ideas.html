@@ -40,16 +40,19 @@ seo_title: "Project ideas · Open-source Android projects to take on at Pvot"
       <div class="idea-grid">
         {%- for w in woc.projects %}
         <article class="idea">
-          {%- if w.new %}
-          <div class="idea-tags"><span class="idea-level" data-level="new">New project</span></div>
-          {%- endif %}
+          <div class="idea-tags">
+            <span class="idea-level" data-level="{{ w.level }}">{% if w.level == 'all' %}All levels{% else %}{{ w.level | capitalize }}{% endif %}</span>
+            <span>{% case w.size %}{% when 'small' %}Small, about 2 weeks{% when 'medium' %}Medium, about 4 weeks{% else %}Large, 6 weeks or more{% endcase %}</span>
+            {%- if w.new %}<span class="idea-level" data-level="new">New project</span>{% endif %}
+          </div>
           <h3>{{ w.name }}</h3>
           <p>{{ w.about | first }}</p>
-          {%- if w.areas %}
           <dl>
+            {%- if w.areas %}
             <dt>Focus</dt><dd>{% for a in w.areas %}{{ a[0] }}{% unless forloop.last %}, {% endunless %}{% endfor %}</dd>
+            {%- endif %}
+            <dt>Mentor</dt><dd>{{ w.mentors | join: ", " }}</dd>
           </dl>
-          {%- endif %}
           <div class="idea-foot">
           <details class="idea-more">
             <summary>Full submission <span aria-hidden="true" class="ms">expand_more</span></summary>
