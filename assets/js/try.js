@@ -1,6 +1,6 @@
 /* Try Pvot: tap an app on the home page and it opens inside a phone, the way it does on Android.
    Apps with screenshots show them full screen (swipe, or tap the sides). Calculator and Clock are
-   small working rebuilds of the real apps. Everything is a demo; the real apps are on Google Play.
+   small working rebuilds of the real apps. Everything is a demo; the real apps install from your favorite store.
    Without JavaScript, or with a modifier key held, the icons are plain links to each app's page. */
 (function () {
   var src = document.getElementById('try-data');
@@ -65,7 +65,7 @@
 
       bar.querySelector('.try-name b').textContent = d.t;
       bar.querySelector('.tp-tag').textContent = d.demo ? 'Demo' : 'Screenshots';
-      playBtn.innerHTML = (playMark ? playMark.outerHTML : '') + 'Get it on Google Play';
+      playBtn.innerHTML = (playMark ? playMark.outerHTML : '') + 'Get it';
       playBtn.href = d.p; playBtn.hidden = !d.p;
       moreBtn.href = d.u;
       idle.hidden = true; active.hidden = false;
@@ -96,7 +96,7 @@
       var b = e.target.closest('[data-soon]');
       if (!b) return;
       var note = folder.querySelector('.tl-note');
-      note.textContent = b.getAttribute('data-soon') + ' is being built in the open. It is not on Google Play yet.';
+      note.textContent = b.getAttribute('data-soon') + ' is being built in the open. It is not out yet.';
     });
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') return;
@@ -166,7 +166,7 @@
 
     root.setAttribute('aria-label', d.t + ', demo');
     root.querySelector('.tp-name b').textContent = d.t;
-    playBtn.innerHTML = (playMark ? playMark.outerHTML : '') + 'Get it on Google Play';
+    playBtn.innerHTML = (playMark ? playMark.outerHTML : '') + 'Get it';
     playBtn.href = d.p;
     playBtn.hidden = !d.p;
     moreBtn.href = d.u;

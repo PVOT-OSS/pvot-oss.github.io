@@ -11,6 +11,20 @@
   // No WebGL glass at all (no WebGL, or no GPU): the page stays on CSS frost.
   var noGlass = document.documentElement.classList.contains('no-glass');
 
+  // ---- Store links ------------------------------------------------------------------------
+  // On Android, open install links with market://, so the phone hands them to whichever store
+  // the user chose (Play, F-Droid, Aurora Store...). Elsewhere they stay web links.
+  if (/Android/i.test(navigator.userAgent)) {
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href*="play.google.com/store/apps/details"]');
+      if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var id = /[?&]id=([\w.]+)/.exec(a.href);
+      if (!id) return;
+      e.preventDefault();
+      location.href = 'market://details?id=' + id[1];
+    }, true);
+  }
+
   // ---- Header -----------------------------------------------------------------------------
   var header = $('#site-header'), toggle = $('#nav-toggle');
   if (toggle) {

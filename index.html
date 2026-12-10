@@ -1,7 +1,7 @@
 ---
 layout: base
 seo_title: "Pvot · Google's everyday apps, rebuilt open source"
-description: "Open-source replacements for the apps you use every day, with one design and no Google services inside. Install them from Google Play. No flashing, no wiping."
+description: "Open-source replacements for the apps you use every day, with one design and no Google services inside. Install them from your favorite store. No flashing, no wiping."
 ---
 {%- assign apps = site.apps | sort: "order" -%}
 {%- assign essentials = site.apps | where_exp: "a", "a.essential" | sort: "essential" -%}
@@ -12,7 +12,7 @@ description: "Open-source replacements for the apps you use every day, with one 
 <section class="stage hero" data-stage data-live data-recede>
   <div class="wrap hero-inner" data-plane>
     <div class="hero-top hero-meta" data-paint="rich">
-      <span class="eyebrow"><span class="dot"></span> {{ shipping.size }} apps on Google Play. All open source.</span>
+      <span class="eyebrow"><span class="dot"></span> {{ shipping.size }} apps out now. All open source.</span>
       <span class="lens-hint"><span class="ms">pan_tool</span> The glass is live. Drag it over the headline.</span>
     </div>
 
@@ -28,7 +28,7 @@ description: "Open-source replacements for the apps you use every day, with one 
     <div class="hero-foot hero-meta">
       <p class="lede" data-paint="rich">
         The apps you use every day, rebuilt to keep your secrets, with one design across all of them.
-        <strong>Get them on Google Play, and on F-Droid as they arrive. On the phone you already have.</strong>
+        <strong>Get them from your favorite store, on the phone you already have.</strong>
       </p>
       <div class="btn-row">
         <a class="btn btn-solid" data-paint="rich" href="{{ '/try/' | relative_url }}">Try Pvot</a>
@@ -62,7 +62,7 @@ description: "Open-source replacements for the apps you use every day, with one 
         </a>
         <p>{{ app.pitch }}</p>
         <div class="ess-foot">
-          <a class="btn btn-solid ess-play" href="https://play.google.com/store/apps/details?id={{ app.package }}" target="_blank" rel="noopener">{% include play.html %} Google Play</a>
+          <a class="btn btn-solid ess-play" href="https://play.google.com/store/apps/details?id={{ app.package }}" target="_blank" rel="noopener">{% include play.html %} Install</a>
           {%- if app.exodus %}
           <a class="ess-proof" href="https://reports.exodus-privacy.eu.org/en/reports/{{ app.package }}/latest/" target="_blank" rel="noopener"><span class="ms fill">verified_user</span> 0 trackers</a>
           {%- else %}
@@ -112,7 +112,7 @@ description: "Open-source replacements for the apps you use every day, with one 
       </div>
       <div class="alt alt-pvot rv" style="--d:0.18s">
         <h3>Pvot</h3>
-        <p class="alt-get">Modern apps with one design, installed from Google Play on the phone you have.</p>
+        <p class="alt-get">Modern apps with one design, installed from your favorite store on the phone you have.</p>
         <p class="alt-cost">One backup and one on-device assistant across them are on the way. Not there yet, and we say so.</p>
       </div>
     </div>
@@ -128,7 +128,7 @@ description: "Open-source replacements for the apps you use every day, with one 
     <div class="section-head center">
       <span class="eyebrow rv">The apps</span>
       <h2 class="h2 rv">Everything you open.<br><span class="dim">Rebuilt in the open.</span></h2>
-      <p class="lede rv">{{ shipping.size }} apps are on Google Play today and {{ building.size }} more are being built in public. Lit icons are ready to install. <strong>Tap one to try it.</strong></p>
+      <p class="lede rv">{{ shipping.size }} apps are out today and {{ building.size }} more are being built in public. Lit icons are ready to install. <strong>Tap one to try it.</strong></p>
     </div>
 
     <div class="home">
@@ -162,7 +162,7 @@ description: "Open-source replacements for the apps you use every day, with one 
       </div>
 
       <div class="home-foot">
-        <span class="legend"><i class="on"></i> On Google Play</span>
+        <span class="legend"><i class="on"></i> Ready to install</span>
         <span class="legend"><i></i> In development</span>
         <a class="link-arrow" href="{{ '/try/' | relative_url }}">Try them all on one phone <span class="ms">arrow_forward</span></a>
         <a class="link-arrow" href="{{ '/apps/' | relative_url }}">Every app, in detail <span class="ms">arrow_forward</span></a>

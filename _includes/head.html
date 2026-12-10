@@ -16,7 +16,7 @@
   {%- comment -%} Descriptions: front matter, else each app's own summary, else the site's. {%- endcomment -%}
   {%- capture desc -%}
     {%- if page.description -%}{{ page.description }}
-    {%- elsif is_app -%}{%- assign slen = page.summary | size -%}{{ page.summary }}{% if slen < 125 %}{% if page.status == 'soon' %} In development, built in the open.{% elsif page.package %} Free on Google Play, 0 trackers.{% endif %}{% endif %}
+    {%- elsif is_app -%}{%- assign slen = page.summary | size -%}{{ page.summary }}{% if slen < 125 %}{% if page.status == 'soon' %} In development, built in the open.{% elsif page.package %} Free, 0 trackers.{% endif %}{% endif %}
     {%- else -%}{{ site.description }}{%- endif -%}
   {%- endcapture -%}
   {%- assign desc = desc | strip_newlines | normalize_whitespace | strip | truncate: 165, "…" -%}

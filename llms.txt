@@ -8,11 +8,11 @@ sitemap: false
 {%- assign building = apps | where: "status", "soon" -%}
 # Pvot
 
-> Pvot rebuilds the apps people use every day (messages, phone, keyboard, calendar, notes, photos and more) as open-source Android apps with one design system, PvotLib, and no Google Play Services. They install from Google Play on an ordinary phone, with no flashing or wiping. Two more open SDKs join the apps: Pvot Cloud (encrypted backups kept where the user chooses, in development) and Veya (an on-device assistant with no internet permission, in development). Pvot OS, an AOSP and LineageOS based OS, comes later. Built in the open; licensed under Apache-2.0, GPL-3.0 or AGPL-3.0 depending on the component.
+> Pvot rebuilds the apps people use every day (messages, phone, keyboard, calendar, notes, photos and more) as open-source Android apps with one design system, PvotLib, and no Google Play Services. They install from any app store on an ordinary phone, with no flashing or wiping. Two more open SDKs join the apps: Pvot Cloud (encrypted backups kept where the user chooses, in development) and Veya (an on-device assistant with no internet permission, in development). Pvot OS, an AOSP and LineageOS based OS, comes later. Built in the open; licensed under Apache-2.0, GPL-3.0 or AGPL-3.0 depending on the component.
 
 Key facts:
 
-- Every shipping app is free on Google Play; Messages is also on F-Droid. No Pvot app uses Google Play Services. Every Exodus Privacy report on a Pvot app so far shows 0 trackers.
+- Every shipping app is free. No Pvot app uses Google Play Services. Every Exodus Privacy report on a Pvot app so far shows 0 trackers.
 - Start with four apps that take over a default role: Messages (SMS), Phone, Keyboard and Calendar.
 - Apps are offline first and keep data on the device unless the user sends it somewhere.
 - PvotLib renders real liquid glass (a refracting lens shader) on Android 13+, with frosted and solid fallbacks.
@@ -22,7 +22,7 @@ Key facts:
 ## Shipping apps
 
 {% for a in shipping -%}
-- [{% if a.title contains 'Pvot' %}{{ a.title }}{% else %}Pvot {{ a.title }}{% endif %}]({{ a.url | absolute_url }}): {{ a.tagline }} Open-source {{ a.kind }} for Android.{% if a.package %} Google Play: https://play.google.com/store/apps/details?id={{ a.package }}{% endif %}{% if a.repo %} Source: https://github.com/PVOT-OSS/{{ a.repo }}{% endif %}
+- [{% if a.title contains 'Pvot' %}{{ a.title }}{% else %}Pvot {{ a.title }}{% endif %}]({{ a.url | absolute_url }}): {{ a.tagline }} Open-source {{ a.kind }} for Android.{% if a.package %} Install: https://play.google.com/store/apps/details?id={{ a.package }}{% endif %}{% if a.repo %} Source: https://github.com/PVOT-OSS/{{ a.repo }}{% endif %}
 {% endfor %}
 ## Apps in development
 

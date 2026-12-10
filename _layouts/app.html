@@ -27,7 +27,7 @@ layout: base
         <div class="btn-row">
           {%- if released %}
           {%- if app.package %}
-          <a class="btn btn-solid" href="https://play.google.com/store/apps/details?id={{ app.package }}" target="_blank" rel="noopener">{% include play.html %} Get it on Google Play</a>
+          <a class="btn btn-solid" href="https://play.google.com/store/apps/details?id={{ app.package }}" target="_blank" rel="noopener">{% include play.html %} Get it</a>
           {%- else %}
           <a class="btn btn-solid" href="{{ repo }}/releases" target="_blank" rel="noopener"><span class="ms">download</span> Download</a>
           {%- endif %}
@@ -35,8 +35,7 @@ layout: base
           {%- if app.package and app.apk %}
           <a class="btn btn-line" href="{{ repo }}/releases" target="_blank" rel="noopener"><span class="ms">download</span> APK</a>
           {%- endif %}
-          {%- if app.fdroid %}<a class="btn btn-line" href="{{ app.fdroid }}" target="_blank" rel="noopener">F-Droid</a>{%- endif %}
-          {%- else %}
+                    {%- else %}
           <a class="btn btn-glass" data-glass="clear" data-glass-press href="{{ site.social.telegram }}" target="_blank" rel="noopener"><span class="ms">notifications</span> Follow along</a>
           {%- if app.repo %}
           <a class="btn btn-line" href="{{ repo }}" target="_blank" rel="noopener"><span class="ms">code</span> Source</a>

@@ -1056,7 +1056,7 @@ html:not(.js) .rv { opacity: 1; transform: none; }
 .doc-body .help-card p { margin: 0; font-size: 15px; line-height: 1.5; }
 
 /* ---- Store and Exodus -------------------------------------------------------------------- */
-.play-mark { width: 18px; height: 18px; }
+.play-mark { width: auto; height: auto; font-size: 20px; }
 .exodus {
   display: inline-flex;
   align-items: center;
@@ -1326,7 +1326,7 @@ html:not(.js) .rv { opacity: 1; transform: none; }
 .ess p { margin: 0; color: var(--ink-2); font-size: 15.5px; line-height: 1.5; }
 .ess-foot { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
 .ess-play { height: 42px; padding: 0 16px; font-size: 15px; }
-.ess-play .play-mark { width: 18px; height: 18px; }
+.ess-play .play-mark { font-size: 20px; }
 .ess-proof { display: inline-flex; align-items: center; gap: 5px; font-size: 13.5px; font-weight: 600; color: var(--ink-2); }
 .ess-proof .ms { font-size: 17px; }
 .ess-proof .ms.fill { color: var(--green); }
@@ -1499,7 +1499,7 @@ html.tp-open { overflow: hidden; }
 .tp-actions { display: flex; align-items: center; gap: 10px; }
 .tp-actions .btn { height: 44px; }
 .tp-actions .btn[hidden] { display: none; }
-.tp-play .play-mark { width: 18px; height: 18px; }
+.tp-play .play-mark { font-size: 20px; }
 .tp-x { width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, 0.1); color: var(--ink); cursor: pointer; display: grid; place-items: center; }
 .tp-x:hover { background: rgba(255, 255, 255, 0.18); }
 @media (max-width: 560px) {
