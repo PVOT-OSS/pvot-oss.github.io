@@ -2,7 +2,7 @@
 layout: base
 permalink: /contribute/ideas/
 title: Project ideas
-description: "Project ideas for Pvot contributors and student programs: Android apps, an encrypted backup SDK, an on-device assistant, a design system and the website, with level, size and mentor for each."
+description: "Project ideas for Pvot contributors and student programs, including our Winter of Code projects: Android apps, an encrypted backup SDK, an on-device assistant, a design system and the website."
 seo_title: "Project ideas · Open-source Android projects to take on at Pvot"
 ---
 {%- assign ideas = site.data.ideas %}
@@ -11,7 +11,7 @@ seo_title: "Project ideas · Open-source Android projects to take on at Pvot"
   <div class="wrap">
     <span class="eyebrow hero-meta">Project ideas</span>
     <h1 class="display" style="margin-top:18px"><span class="hero-line">Pick a project.</span><span class="hero-line dim">Ship it.</span></h1>
-    <p class="lede hero-meta">{{ ideas.items.size }} projects we want built, each with a level, a size and a mentor. They suit student programs and anyone with a few free weeks. Everything you finish ships in a real app.</p>
+    <p class="lede hero-meta">Our Winter of Code projects, plus {{ ideas.items.size }} smaller ideas, each with a level, a size and a mentor. They suit student programs and anyone with a few free weeks. Everything you finish ships in a real app.</p>
     {% include contribute-nav.html %}
   </div>
 </section>
@@ -24,52 +24,67 @@ seo_title: "Project ideas · Open-source Android projects to take on at Pvot"
       <div><span class="ms">merge</span><b>Start small</b><small>Land a <a href="{{ gfi }}" target="_blank" rel="noopener">good first issue</a> first, following the <a href="{{ '/contribute/guide/' | relative_url }}">contributing guide</a>.</small></div>
     </div>
 
-    {%- assign woc = site.data.woc %}
-    <div class="repo-group rv" id="woc">
-      <div class="cat-head">
-        <h2>Winter of Code</h2>
-        <p>We applied to <a href="{{ woc.program_url }}" target="_blank" rel="noopener">{{ woc.program }}</a> with these {{ woc.projects.size }} projects.</p>
-      </div>
-      <div class="woc-list">
-        {%- for w in woc.projects %}
-        <details class="woc">
-          <summary>
-            <span class="woc-name"><b>{{ w.name }}</b>{% if w.new %}<span class="woc-new">New</span>{% endif %}</span>
-            <span class="woc-lede">{{ w.about | first }}</span>
-            <span aria-hidden="true" class="ms woc-chev">expand_more</span>
-          </summary>
-          <div class="woc-body">
-            <h3>What is the project</h3>
-            {%- for para in w.about %}
-            <p>{{ para }}</p>
-            {%- endfor %}
-            {%- if w.want %}
-            <h3>What we want out of this winter</h3>
-            <p>{{ w.want }}</p>
-            {%- unless w.no_lead %}<p>Areas of focus include:</p>{% endunless %}
-            <ul>
-              {%- for a in w.areas %}
-              <li><b>{{ a[0] }}:</b> {{ a[1] }}</li>
-              {%- endfor %}
-            </ul>
-            {%- if w.outcome %}<p>{{ w.outcome }}</p>{% endif %}
-            {%- endif %}
-            <p class="woc-links">
-              {%- if w.links %}{% for l in w.links %}<a href="{{ l.u }}" target="_blank" rel="noopener"><span class="ms">code</span>{{ l.t }}<span class="ms">arrow_outward</span></a>{% endfor %}
-              {%- else %}<span><span class="ms">add</span>New repo</span>{% endif %}
-            </p>
-          </div>
-        </details>
-        {%- endfor %}
-      </div>
-    </div>
-
     <nav class="idea-jump rv" aria-label="Idea areas">
       <a href="#woc">Winter of Code <span>{{ site.data.woc.projects.size }}</span></a>
       {%- for a in ideas.areas %}{% assign n = ideas.items | where: "area", a.key %}
       <a href="#{{ a.key }}">{{ a.title }} <span>{{ n.size }}</span></a>
       {%- endfor %}
     </nav>
+
+    {%- assign woc = site.data.woc %}
+    <div class="repo-group rv" id="woc">
+      <div class="cat-head">
+        <h2>Winter of Code</h2>
+        <p>We applied to <a href="{{ woc.program_url }}" target="_blank" rel="noopener">{{ woc.program }}</a> with these {{ woc.projects.size }} projects.</p>
+      </div>
+      <div class="idea-grid">
+        {%- for w in woc.projects %}
+        <article class="idea">
+          {%- if w.new %}
+          <div class="idea-tags"><span class="idea-level" data-level="new">New project</span></div>
+          {%- endif %}
+          <h3>{{ w.name }}</h3>
+          <p>{{ w.about | first }}</p>
+          {%- if w.areas %}
+          <dl>
+            <dt>Focus</dt><dd>{% for a in w.areas %}{{ a[0] }}{% unless forloop.last %}, {% endunless %}{% endfor %}</dd>
+          </dl>
+          {%- endif %}
+          <div class="idea-foot">
+          <details class="idea-more">
+            <summary>Full submission <span aria-hidden="true" class="ms">expand_more</span></summary>
+            <div class="idea-more-body">
+              {%- if w.about.size > 1 %}
+              <h4>More about the project</h4>
+              {%- endif %}
+              {%- for para in w.about offset: 1 %}
+              <p>{{ para }}</p>
+              {%- endfor %}
+              {%- if w.want %}
+              <h4>What we want out of this winter</h4>
+              <p>{{ w.want }}</p>
+              {%- unless w.no_lead %}<p>Areas of focus include:</p>{% endunless %}
+              <ul>
+                {%- for a in w.areas %}
+                <li><b>{{ a[0] }}:</b> {{ a[1] }}</li>
+                {%- endfor %}
+              </ul>
+              {%- if w.outcome %}<p>{{ w.outcome }}</p>{% endif %}
+              {%- endif %}
+            </div>
+          </details>
+          <div class="idea-links">
+            {%- if w.links %}{% for l in w.links %}
+            <a class="idea-repo" href="{{ l.u }}" target="_blank" rel="noopener"><span class="ms">code</span>{{ l.t | remove: "PVOT-OSS/" }}<span class="ms">arrow_outward</span></a>
+            {%- endfor %}{% else %}
+            <span class="idea-repo idea-new"><span class="ms">add</span>New repo</span>
+            {%- endif %}
+          </div>
+          </div>
+        </article>
+        {%- endfor %}
+      </div>
+    </div>
 
     {%- for a in ideas.areas %}
     {%- assign list = ideas.items | where: "area", a.key %}

@@ -1732,33 +1732,25 @@ html.tp-open { overflow: hidden; }
 .idea-repo .ms { font-size: 17px; color: var(--ink-3); }
 a.idea-repo:hover { color: var(--ink); }
 .idea-own { max-width: 68ch; margin: 24px 0 0; color: var(--ink-2); font-size: 16px; line-height: 1.55; }
-[id] .repo-group, .repo-group[id] { scroll-margin-top: 96px; }
+.repo-group[id] { scroll-margin-top: 130px; }
 @media (max-width: 860px) { .idea-how, .idea-grid { grid-template-columns: minmax(0, 1fr); } }
 
-/* Winter of Code submissions on /contribute/ideas/ */
+/* Winter of Code submissions on /contribute/ideas/: the same .idea cards, with the full text folded */
 .cat-head p a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
-.woc-list { display: grid; gap: 10px; margin-top: 24px; }
-.woc { border-radius: 22px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); }
-.woc summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 20px 24px; cursor: pointer; list-style: none; border-radius: 22px; }
-.woc summary::-webkit-details-marker { display: none; }
-.woc summary:hover { background: rgba(255, 255, 255, 0.03); }
-.woc summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-.woc-name { display: flex; align-items: center; gap: 10px; font-size: 19px; }
-.woc-name b { font-weight: 620; letter-spacing: -0.02em; }
-.woc-new { padding: 2px 9px; border-radius: 999px; font-size: 12px; color: var(--primary); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 45%, transparent); }
-.woc-lede { grid-column: 1; color: var(--ink-3); font-size: 15px; line-height: 1.45; }
-.woc-chev { grid-column: 2; grid-row: 1 / span 2; align-self: center; color: var(--ink-3); transition: transform 0.3s var(--ease); }
-.woc[open] .woc-chev { transform: rotate(180deg); }
-.woc[open] .woc-lede { display: none; }
-.woc-body { padding: 0 24px 22px; max-width: 78ch; color: var(--ink-2); font-size: 15px; line-height: 1.55; }
-.woc-body h3 { margin: 18px 0 6px; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-3); }
-.woc-body h3:first-child { margin-top: 0; }
-.woc-body p { margin: 0 0 10px; }
-.woc-body ul { margin: 0 0 10px; padding-left: 20px; }
-.woc-body li { margin-bottom: 6px; }
-.woc-body li b { color: var(--ink); font-weight: 600; }
-.woc-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px !important; }
-.woc-links a, .woc-links span { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 14px; color: var(--ink-2); }
-.woc-links a:hover { color: var(--ink); }
-.woc-links .ms { font-size: 17px; color: var(--ink-3); }
-@media (max-width: 600px) { .woc summary { padding: 18px; } .woc-body { padding: 0 18px 18px; } }
+.idea-level[data-level='new'] { --c: var(--primary); }
+.idea-more summary { display: inline-flex; align-items: center; gap: 4px; width: fit-content; font-size: 14px; color: var(--ink-2); cursor: pointer; list-style: none; border-radius: 8px; }
+.idea-more summary::-webkit-details-marker { display: none; }
+.idea-more summary:hover { color: var(--ink); }
+.idea-more summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.idea-more summary .ms { font-size: 18px; color: var(--ink-3); transition: transform 0.3s var(--ease); }
+.idea-more[open] summary .ms { transform: rotate(180deg); }
+.idea-more-body { margin-top: 10px; color: var(--ink-2); font-size: 15px; line-height: 1.5; }
+.idea-more-body h4 { margin: 14px 0 6px; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-3); }
+.idea-more-body h4:first-child { margin-top: 0; }
+.idea-more-body p { margin: 0 0 10px; }
+.idea-more-body ul { margin: 0 0 10px; padding-left: 20px; }
+.idea-more-body li { margin-bottom: 6px; }
+.idea-more-body li b { color: var(--ink); font-weight: 600; }
+.idea-foot { display: grid; gap: 10px; margin-top: auto; padding-top: 4px; }
+.idea-links { display: flex; flex-wrap: wrap; gap: 0 18px; }
+.idea-links .idea-repo { margin-top: 0; }
