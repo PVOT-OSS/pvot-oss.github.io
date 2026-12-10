@@ -1,0 +1,107 @@
+# Projects submitted to Point Blank Winter of Code 2026, shown on /contribute/ideas/.
+# The text is exactly what was submitted (British spelling included). Do not edit it without
+# also changing the submission.
+program: "Point Blank Winter of Code 2026"
+program_url: "https://pointblank.club/woc/"
+
+projects:
+  - name: "Pvot Messages"
+    links: [{ t: "PVOT-OSS/Messages", u: "https://github.com/PVOT-OSS/Messages" }]
+    about:
+      - "Pvot Messages is an open-source Android SMS and MMS messaging application designed to provide a modern, reliable, and privacy-respecting alternative to the stock messaging applications shipped by device manufacturers."
+      - "It supports everyday messaging functionality, including SMS and MMS conversations, scheduled messages, message backup, blocking and archiving, voice messages, attachments, message sorting, delayed sending, and automatic OTP detection."
+      - "The application is intended for Android users looking for an alternative messaging experience, as well as developers interested in Android telephony APIs, messaging infrastructure, and application development."
+    want: "We want to improve the reliability, maintainability, and overall user experience of Pvot Messages while making the codebase more accessible to external contributors."
+    areas:
+      - ["Messaging reliability", "Improving SMS/MMS delivery, handling carrier-specific behaviour, multi-SIM support, and edge cases."]
+      - ["Modern Android development", "Updating components, dependencies, and APIs while maintaining compatibility with supported Android versions."]
+      - ["UI/UX improvements", "Refining the messaging interface, accessibility, navigation, and consistency with the PVOT design language."]
+      - ["Testing", "Expanding unit tests, emulator-based testing, and end-to-end coverage for messaging workflows."]
+      - ["Performance and stability", "Addressing memory usage, application startup, background processing, and crash scenarios."]
+      - ["Documentation", "Improving architectural documentation and contributor onboarding."]
+    outcome: "A successful outcome would be a more reliable messaging application, meaningful improvements merged into the main codebase, stronger automated test coverage, and contributors capable of independently understanding and maintaining parts of the application."
+
+  - name: "PvotLib"
+    links: [{ t: "PVOT-OSS/PvotLib", u: "https://github.com/PVOT-OSS/PvotLib" }]
+    about:
+      - "PvotLib is a shared Android development library within the PVOT OSS ecosystem."
+      - "As the ecosystem grows to include multiple independent applications, maintaining consistent UI patterns, reusable components, and common design principles becomes increasingly important."
+      - "PvotLib aims to provide a common foundation for these applications by offering reusable Android UI components, design-system primitives, and shared functionality that can be integrated across multiple projects."
+      - "It is currently an ecosystem-oriented developer library rather than a standalone consumer application, so its direct end-user count is not applicable. Its adoption can instead be measured through the number of applications and developers integrating it."
+    want: "We want to establish PvotLib as a mature, reusable, and well-documented foundation for Android application development across PVOT OSS."
+    areas:
+      - ["Jetpack Compose components", "Developing reusable UI components following Material Design principles and the PVOT design language."]
+      - ["Design system", "Establishing consistent typography, colour systems, shapes, spacing, themes, and component behaviour."]
+      - ["Architecture", "Designing modular APIs that allow individual applications to consume only the components they need."]
+      - ["Documentation", "Providing usage examples, API documentation, and integration guides."]
+      - ["Testing", "Introducing component-level tests, screenshot testing, and API compatibility checks."]
+      - ["Developer experience", "Improving dependency management, release processes, and integration with Gradle-based Android projects."]
+
+  - name: "Veya"
+    links: [{ t: "PVOT-OSS/Veya", u: "https://github.com/PVOT-OSS/Veya" }]
+    about:
+      - "Veya is an open-source initiative to build a privacy-oriented personal assistant with an emphasis on on-device intelligence."
+      - "The project explores an alternative to conventional cloud-dependent AI assistants by focusing on local processing, modular architecture, and giving users greater control over their personal context and data."
+      - "Veya is intended for Android users and developers interested in local AI, privacy-preserving computing, intelligent assistants, and modern application architecture."
+    want: "We want to establish a stronger technical foundation for Veya and make progress towards a modular, extensible, privacy-preserving assistant."
+    areas:
+      - ["Modular architecture", "Separating intent processing, context management, memory, inference, and application integration into well-defined components."]
+      - ["On-device intelligence", "Exploring local inference and efficient execution on resource-constrained Android devices."]
+      - ["Context management", "Developing mechanisms for managing user-provided context and maintaining appropriate boundaries around personal data."]
+      - ["Privacy", "Minimising unnecessary network dependencies and keeping sensitive processing on-device wherever practical."]
+      - ["Android integration", "Exploring system-level integrations, application interactions, and Android APIs."]
+      - ["Testing and benchmarking", "Establishing reproducible tests for inference, context processing, performance, and resource consumption."]
+
+  - name: "PVOT OSS Ecosystem"
+    links:
+      - { t: "github.com/PVOT-OSS", u: "https://github.com/PVOT-OSS" }
+      - { t: "pvot-oss.github.io", u: "https://pvot-oss.github.io/" }
+    about:
+      - "PVOT OSS is an open-source initiative focused on building an independent, privacy-focused Android ecosystem."
+      - "The goal is to develop a cohesive collection of Android applications, shared libraries, and platform components that provide alternatives to conventional mobile application ecosystems while prioritising user privacy, open-source development, and user control."
+      - "Rather than developing isolated applications, PVOT OSS approaches mobile software as an integrated ecosystem. Its projects cover everyday mobile experiences such as messaging, contacts, camera, calendar, productivity, utilities, and other system applications."
+      - "The ecosystem also explores shared infrastructure, including PvotLib, Veya, PvotCloud, and deeper Android platform integration."
+    want: "We want to make PVOT OSS more accessible to external contributors while strengthening the engineering practices and integration across the ecosystem."
+    areas:
+      - ["Application development", "Improving existing applications and implementing new features across the ecosystem."]
+      - ["Shared architecture", "Encouraging reuse of common components, libraries, and engineering practices."]
+      - ["Design consistency", "Establishing a cohesive user experience across applications through PvotLib."]
+      - ["Developer experience", "Improving contribution guidelines, documentation, build instructions, and onboarding."]
+      - ["Quality engineering", "Establishing consistent testing, CI workflows, linting, formatting, and release practices."]
+      - ["Cross-project integration", "Improving interoperability between applications and shared ecosystem components."]
+      - ["Community building", "Encouraging contributors to take ownership of individual applications and participate in long-term maintenance."]
+
+  - name: "PvotCloud"
+    links: [{ t: "PVOT-OSS/PvotCloud", u: "https://github.com/PVOT-OSS/PvotCloud" }]
+    about:
+      - "PvotCloud is an initiative within the PVOT OSS ecosystem focused on building privacy-oriented cloud infrastructure and services."
+      - "The broader objective is to explore user-controlled alternatives to conventional cloud ecosystems, enabling users to manage their data and access services without being locked into a particular technology provider."
+
+  - name: "Pvot Camera"
+    links: [{ t: "PVOT-OSS/Camera", u: "https://github.com/PVOT-OSS/Camera" }]
+    about:
+      - "Android devices vary considerably in their camera capabilities, sensor configurations, image processing pipelines, and vendor-specific implementations. A major challenge in developing a camera application is providing a consistent experience while accounting for these hardware differences."
+      - "Pvot Camera aims to address this through a device-oriented architecture that separates common camera functionality from hardware-specific capabilities and processing."
+    want: "We want to build a stronger foundation for Pvot Camera, particularly around its modular architecture, device compatibility, and image-processing capabilities."
+    areas:
+      - ["Camera architecture", "Improving the separation between camera functionality, device-specific implementations, and UI components."]
+      - ["Camera APIs", "Exploring CameraX and Camera2 capabilities, including exposure, focus, zoom, and capture controls."]
+      - ["Image processing", "Investigating post-processing pipelines and computational photography techniques."]
+      - ["Device compatibility", "Improving behaviour across different camera sensors, hardware configurations, and Android implementations."]
+      - ["User experience", "Developing an intuitive camera interface with consistent controls and accessible settings."]
+      - ["Testing", "Establishing testing strategies for camera functionality across emulators and physical devices."]
+      - ["Documentation", "Providing clear guidelines for contributors working on device-specific functionality."]
+
+  - name: "Open AICore"
+    new: true
+    about:
+      - "Open AICore is a planned open-source on-device AI runtime for Android, an open alternative to Google's closed AICore service. Apps would get one shared, local service for running models instead of each app bundling its own. Inference runs on the GPU through Vulkan compute, so it works across GPU vendors without relying on vendor-specific accelerators. It will be the engine behind Veya, and any app will be able to use it."
+      - "It is a new project. Its users will be Android developers who want local AI without a cloud API, and the people who use their apps."
+    want: "We want a working first version that one real app can use."
+    no_lead: true
+    areas:
+      - ["Runtime", "a Vulkan compute backend running a small language model and an encoder, with a CPU fallback."]
+      - ["Service API", "a bound Android service through which apps request inference, with permissions and limits on resource use."]
+      - ["Benchmarks", "latency, memory and battery on several phones with different GPUs."]
+      - ["Integration", "Veya running its models through Open AICore."]
+    outcome: "A good outcome: Veya's encoder running on Open AICore on at least three phones with different GPUs, with published benchmark numbers."
