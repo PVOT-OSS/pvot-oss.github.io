@@ -1,9 +1,13 @@
-name: Deploy Jekyll site to Pages
+name: Check and deploy the site
 
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
+  # Weekly, so a `review_by` date that passes fails the checks even when nobody pushes.
+  schedule:
+    - cron: "0 6 * * 1"
 
 permissions:
   contents: read
@@ -12,7 +16,7 @@ permissions:
 
 # Allow one concurrent deployment, don't cancel in-progress ones.
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -26,6 +30,11 @@ jobs:
         with:
           ruby-version: '3.3'
           bundler-cache: true
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v5
@@ -33,10 +42,24 @@ jobs:
         run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
         env:
           JEKYLL_ENV: production
+
+      # Data, links, copy rules, size budgets and review dates (scripts/check.rb).
+      - name: Check content
+        run: ruby scripts/check.rb
+      # Every page in Chrome at 320, 360, 390 and 1280 px: overflow, JS errors, 404s, axe (scripts/audit.mjs).
+      - name: Check pages in a browser
+        run: |
+          npm ci --no-audit --no-fund
+          node scripts/audit.mjs
+        env:
+          CHROME: /usr/bin/google-chrome
+
       - name: Upload artifact
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
         uses: actions/upload-pages-artifact@v3
 
   deploy:
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

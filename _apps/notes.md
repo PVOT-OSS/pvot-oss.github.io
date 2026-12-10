@@ -9,10 +9,10 @@ app_icon: /assets/icons/notes.svg
 accent: "#FFC24B"
 package: org.prauga.notes
 status: stable
-summary: Quick notes in Markdown, organised with collections, tags and colours. Fully offline, no account, just somewhere to think.
+summary: Quick notes in Markdown, organized with collections, tags and colors. Fully offline, no account, just somewhere to think.
 features:
 - Markdown notes
-- Collections, tags and colours
+- Collections, tags and colors
 - Search
 - No account needed
 repo: PvotNotes

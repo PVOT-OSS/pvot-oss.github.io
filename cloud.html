@@ -81,13 +81,13 @@ og_image: /assets/og/cloud.jpg
     <div class="install">
       <div class="install-step rv">
         <h3>Zero code: if your app allows Android backups, this is all</h3>
-<pre class="code">dependencies {
+<pre tabindex="0" class="code">dependencies {
     <span class="f">implementation</span>(<span class="f">project</span>(<span class="s">":sdk:agent"</span>))
 }</pre>
       </div>
       <div class="install-step rv">
         <h3>Or choose what to back up, and how to restore it</h3>
-<pre class="code"><span class="k">class</span> <span class="f">LedgerBackup</span> : BackupAgentConfigProvider {
+<pre tabindex="0" class="code"><span class="k">class</span> <span class="f">LedgerBackup</span> : BackupAgentConfigProvider {
     <span class="k">override fun</span> <span class="f">backupAgentConfig</span>(context: Context) = <span class="f">backupAgent</span> {
         schemaVersion = <span class="s">2</span>
         <span class="f">database</span>(<span class="s">"ledger.db"</span>)

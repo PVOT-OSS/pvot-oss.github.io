@@ -13,7 +13,7 @@ summary: Record audio in a tap and keep it on your phone. Optional on-device tra
 features:
 - One-tap recording
 - On-device transcription
-- Search, labels and favourites
+- Search, labels and favorites
 - Optional location tags
 repo: Recorder
 ---

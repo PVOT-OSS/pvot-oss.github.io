@@ -82,7 +82,7 @@ og_image: /assets/og/pvotlib.jpg
         <div class="comp-info">
           <h3>PvotNavBar</h3>
           <p>A glass bar whose chosen item grows into a pill.</p>
-<pre class="code"><span class="f">PvotNavBar</span>(
+<pre tabindex="0" class="code"><span class="f">PvotNavBar</span>(
     selectedTab = tab,
     onTabClick = { tab = it },
     tabs = tabs,
@@ -102,7 +102,7 @@ og_image: /assets/og/pvotlib.jpg
         <div class="comp-info">
           <h3>PvotSegmentedControl</h3>
           <p>Options in a capsule, the selection sliding between them.</p>
-<pre class="code"><span class="f">PvotSegmentedControl</span>(
+<pre tabindex="0" class="code"><span class="f">PvotSegmentedControl</span>(
     options = listOf(<span class="s">"Day"</span>, <span class="s">"Week"</span>, <span class="s">"Month"</span>),
     selectedIndex = range,
     onSelect = { range = it },
@@ -121,7 +121,7 @@ og_image: /assets/og/pvotlib.jpg
         <div class="comp-info">
           <h3>PvotSlider</h3>
           <p>Hold the knob and it lifts into a lens over the track.</p>
-<pre class="code"><span class="f">PvotSlider</span>(
+<pre tabindex="0" class="code"><span class="f">PvotSlider</span>(
     value = brightness,
     onValueChange = { brightness = it },
 )</pre>
@@ -138,7 +138,7 @@ og_image: /assets/og/pvotlib.jpg
         <div class="comp-info">
           <h3>PvotSwitchRow</h3>
           <p>The knob turns to glass while you hold it.</p>
-<pre class="code"><span class="f">PvotSwitchRow</span>(
+<pre tabindex="0" class="code"><span class="f">PvotSwitchRow</span>(
     title = <span class="s">"Bluetooth"</span>,
     checked = on,
     onCheckedChange = { on = it },
@@ -157,7 +157,7 @@ og_image: /assets/og/pvotlib.jpg
         <div class="comp-info">
           <h3>PvotGlassIconButton</h3>
           <p>Round glass for an icon floating over content, like the camera's controls.</p>
-<pre class="code"><span class="f">PvotGlassIconButton</span>(onClick = flip) {
+<pre tabindex="0" class="code"><span class="f">PvotGlassIconButton</span>(onClick = flip) {
     <span class="f">Icon</span>(flipIcon, <span class="s">"Switch camera"</span>)
 }</pre>
         </div>
@@ -173,7 +173,7 @@ og_image: /assets/og/pvotlib.jpg
         <div class="comp-info">
           <h3>PvotGlassCard</h3>
           <p>A card of glass, with a rim of light that follows the tilt.</p>
-<pre class="code"><span class="f">PvotGlassCard</span>(onClick = open) {
+<pre tabindex="0" class="code"><span class="f">PvotGlassCard</span>(onClick = open) {
     <span class="f">Text</span>(<span class="s">"Next up"</span>)
 }</pre>
         </div>
@@ -231,7 +231,7 @@ og_image: /assets/og/pvotlib.jpg
     <div class="install">
       <div class="install-step rv">
         <h3>settings.gradle.kts</h3>
-<pre class="code">dependencyResolutionManagement {
+<pre tabindex="0" class="code">dependencyResolutionManagement {
     repositories {
         <span class="f">google</span>()
         <span class="f">mavenCentral</span>()
@@ -243,7 +243,7 @@ og_image: /assets/og/pvotlib.jpg
       </div>
       <div class="install-step rv">
         <h3>Glass over your content</h3>
-<pre class="code"><span class="k">val</span> backdrop = <span class="f">rememberPvotGlassBackdrop</span>()
+<pre tabindex="0" class="code"><span class="k">val</span> backdrop = <span class="f">rememberPvotGlassBackdrop</span>()
 <span class="f">Box</span> {
     <span class="f">LazyColumn</span>(Modifier.<span class="f">pvotGlassBackdrop</span>(backdrop)) { <span class="c">/* … */</span> }
     <span class="f">Box</span>(

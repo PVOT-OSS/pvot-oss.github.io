@@ -49,7 +49,7 @@ seo_title: "Try Pvot · Every app on one phone, in your browser"
                 <span>{{ app.title }}</span>
               </a>
               {%- endfor %}
-              <button class="tl-app tl-folder-btn" type="button" aria-label="In development: {{ building.size }} apps">
+              <button class="tl-app tl-folder-btn" type="button" aria-label="Coming: {{ building.size }} apps in development">
                 <span class="tl-fold" aria-hidden="true">{% for app in building limit: 4 %}{% include app-icon.html app=app %}{% endfor %}</span>
                 <span>Coming</span>
               </button>

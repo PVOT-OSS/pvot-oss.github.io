@@ -16,6 +16,28 @@ Build the static site into `_site/`:
 JEKYLL_ENV=production bundle exec jekyll build
 ```
 
+## Check it
+
+The same checks run in CI on every push and pull request, and a push only deploys if they pass.
+
+```sh
+bundle exec jekyll build
+ruby scripts/check.rb      # data fields, links and #anchors, copy rules, size budgets, review dates
+npm ci                     # once: installs axe-core
+node scripts/audit.mjs     # every page in headless Chrome at 320, 360, 390 and 1280 px
+```
+
+- `check.rb` fails on a missing or unknown field in `_apps` or `_data`, a link or anchor that
+  points nowhere, banned copy (store names, "forked from LineageOS", any email but
+  contact@pvot.tech, British spellings), files over budget, and a `review_by:` date in `_data`
+  that has passed. Text that must stay word for word goes between `<!-- lint:off -->` and
+  `<!-- lint:on -->`.
+- `audit.mjs` fails on anything wider than the screen or cut off by its box, JavaScript and
+  console errors, files that 404, and serious accessibility problems found by axe. Pass paths
+  to check only some pages: `node scripts/audit.mjs /try/ /compare/`.
+- A running `jekyll serve` rewrites `_site` whenever a source file changes, and keeps the
+  `_config.yml` it started with. Restart it after changing the config.
+
 ## How it is organised
 
 | Path | What it is |
@@ -101,6 +123,7 @@ are dark, themed icons. When an app has a real launcher icon, render it with
 
 ## Deploy
 
-Pushing to `main` builds and deploys automatically via GitHub Actions
-(`.github/workflows/jekyll.yml`). In the repo's **Settings → Pages**, set the
+Pushing to `main` builds, checks and deploys automatically via GitHub Actions
+(`.github/workflows/jekyll.yml`). Pull requests run the checks without deploying, and a weekly
+run catches `review_by:` dates that pass while nobody is pushing. In the repo's **Settings → Pages**, set the
 source to **GitHub Actions**.

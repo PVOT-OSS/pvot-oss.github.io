@@ -11,7 +11,7 @@ summary: 'Keep your contacts where they belong: on your phone. Import, export, a
   organize without a cloud account you never asked for.'
 features:
 - Local contact storage
-- Groups and favourites
+- Groups and favorites
 - Import and export vCard
 - No sync by default
 ---

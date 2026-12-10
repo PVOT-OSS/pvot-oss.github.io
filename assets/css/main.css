@@ -154,6 +154,7 @@ a.sr-only:focus {
   letter-spacing: 0.02em;
   color: var(--ink-2);
 }
+.app-eyebrow { flex-wrap: wrap; row-gap: 6px; }
 .eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); }
 
 .display {
@@ -963,7 +964,7 @@ html:not(.js) .rv { opacity: 1; transform: none; }
 }
 .code .k { color: #c7a7ff; }
 .code .s { color: #8fd6a5; }
-.code .c { color: rgba(214, 211, 232, 0.42); }
+.code .c { color: rgba(214, 211, 232, 0.62); }
 .code .f { color: #8fb8ff; }
 
 /* A PvotNavBar: glass bar, the chosen item grown into a pill. */
@@ -1377,7 +1378,7 @@ html:not(.js) .rv { opacity: 1; transform: none; }
 }
 .callout { display: flex; gap: 14px; align-items: flex-start; margin-top: 28px; padding: 18px 20px; border-radius: 20px; background: var(--surface-2); color: var(--ink-2); font-size: 15px; line-height: 1.5; max-width: 760px; }
 .callout .ms { color: var(--amber); flex: none; }
-.callout a { color: var(--primary); }
+.callout a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---- App page: screenshots, a sideways rail that starts in line with the page's text ------- */
 
@@ -1448,13 +1449,13 @@ html:not(.js) .rv { opacity: 1; transform: none; }
 .cmp-status.s-stalled::before { background: var(--amber); }
 .cmp-status.s-ended::before, .cmp-status.s-sold::before { background: var(--ink-3); }
 .cmp-foot { margin-top: 40px; color: var(--ink-3); font-size: 14.5px; }
-.cmp-foot a { color: var(--primary); }
+.cmp-foot a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 860px) {
   .cmp-group-head { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .cmp thead { display: none; }
   .cmp, .cmp tbody, .cmp tr { display: block; }
   .cmp tr { padding: 14px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: auto auto; gap: 6px 16px; justify-content: start; }
-  .cmp tbody th, .cmp td { display: block; width: auto !important; padding: 0; border: 0; }
+  .cmp tbody th, .cmp td { display: block; width: auto !important; padding: 0; border: 0; white-space: normal !important; }
   .cmp tbody th, .cmp td.cmp-note { grid-column: 1 / -1; }
   .cmp td[data-k="Get it"] { grid-column: 1 / -1; }
   .cmp td[data-k]::before { content: attr(data-k) ": "; color: var(--ink-3); }
@@ -1755,3 +1756,6 @@ a.idea-repo:hover { color: var(--ink); }
 .idea-foot { display: grid; gap: 10px; margin-top: auto; padding-top: 4px; }
 .idea-links { display: flex; flex-wrap: wrap; gap: 0 18px; }
 .idea-links .idea-repo { margin-top: 0; }
+
+/* Code blocks scroll sideways, so they take keyboard focus (tabindex="0") and show it. */
+pre.code:focus-visible, .install-step pre:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }

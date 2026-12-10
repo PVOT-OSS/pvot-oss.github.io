@@ -1,0 +1,13 @@
+{
+  "name": "pvot-site-checks",
+  "private": true,
+  "description": "Browser checks for the Pvot site. The site itself has no JavaScript build.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "audit": "node scripts/audit.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1"
+  }
+}

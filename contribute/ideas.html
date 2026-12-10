@@ -37,6 +37,7 @@ seo_title: "Project ideas · Open-source Android projects to take on at Pvot"
         <h2>Winter of Code</h2>
         <p>We applied to <a href="{{ woc.program_url }}" target="_blank" rel="noopener">{{ woc.program }}</a> with these {{ woc.projects.size }} projects.</p>
       </div>
+      <!-- lint:off: the Winter of Code submission, word for word -->
       <div class="idea-grid">
         {%- for w in woc.projects %}
         <article class="idea">
@@ -87,6 +88,7 @@ seo_title: "Project ideas · Open-source Android projects to take on at Pvot"
         </article>
         {%- endfor %}
       </div>
+      <!-- lint:on -->
     </div>
 
     {%- for a in ideas.areas %}

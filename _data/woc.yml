@@ -4,6 +4,9 @@
 #   level: beginner | intermediate | advanced | all   size: small | medium | large (as in ideas.yml)
 program: "Point Blank Winter of Code 2026"
 program_url: "https://pointblank.club/woc/"
+# The ideas page says "We applied". Selected projects are announced on this date: update the
+# wording (selected or not) and move or remove the date. The site checks fail once it passes.
+review_by: 2026-12-14
 
 projects:
   - name: "Pvot Messages"
