@@ -49,6 +49,7 @@ Key facts:
 ## Contribute
 
 - [Where to contribute]({{ '/contribute/' | absolute_url }}): every public repo, grouped.
+- [Project ideas]({{ '/contribute/ideas/' | absolute_url }}): projects for contributors and student programs, with level, size and mentor.
 - [Contributing guide]({{ '/contribute/guide/' | absolute_url }}): DCO sign-off, SPDX headers, pull requests.
 - [Donate]({{ '/contribute/donate/' | absolute_url }}) and [Sponsors]({{ '/contribute/sponsors/' | absolute_url }})
 

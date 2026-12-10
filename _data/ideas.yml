@@ -1,0 +1,142 @@
+# Project ideas for contributors and student programs (Point Blank WoC, KWoC, GSSoC and the like).
+# Shown on /contribute/ideas/. Keep each one honest: a real repo, a real outcome, a real mentor.
+#   level: beginner | intermediate | advanced
+#   size:  small (about 2 weeks part time) | medium (about 4 weeks) | large (6 weeks or more)
+#   repo:  a public repo under github.com/PVOT-OSS, or leave it out for a new one
+#   mentors: people who answer questions and review the work. Add co-mentors as they sign up.
+
+areas:
+  - { key: apps, title: "Apps", lede: "Kotlin and Compose on PvotLib. The quickest way in if you know Android." }
+  - { key: sdk, title: "Cloud and Veya SDKs", lede: "The parts that join the apps up. Newer code, more design work." }
+  - { key: lib, title: "PvotLib design system", lede: "Every change here lands in every app at once." }
+  - { key: infra, title: "Builds, releases and the website", lede: "Make Pvot easier to install, check and try." }
+  - { key: nocode, title: "Without writing code", lede: "Some of the most useful help never touches a compiler." }
+
+items:
+  - title: "Messages: clear the starter issues, then add tests"
+    area: apps
+    repo: Messages
+    level: beginner
+    size: small
+    skills: [Kotlin, Android]
+    mentors: [Saalim Quadri]
+    about: "Messages is the most used Pvot app and already has issues labeled good first issue, such as debug logs written to the public Downloads folder. Fix those, then add unit tests around message parsing and threading."
+    outcome: "The starter issues closed, and a test suite that runs in CI on every pull request."
+
+  - title: "Compass: ship version 1.0"
+    area: apps
+    repo: PvotCompass
+    level: beginner
+    size: small
+    skills: [Kotlin, Compose, Android sensors]
+    mentors: [Saalim Quadri]
+    about: "The compass works but is not released. Handle sensor calibration and magnetic versus true north, tidy the open issues, and prepare the first tagged release."
+    outcome: "A tagged 1.0 release, with calibration guidance in the app."
+
+  - title: "Contacts: take it to a first release"
+    area: apps
+    repo: Contacts
+    level: intermediate
+    size: large
+    skills: [Java or Kotlin, ContactsContract, vCard]
+    mentors: [Saalim Quadri]
+    about: "Contacts is the everyday app still missing next to Phone and Messages, and its repo is under way. Finish the list, detail and edit screens on PvotLib, with vCard import and export and no account required."
+    outcome: "A release-ready Contacts app that reads and writes the system address book, with import and export."
+
+  - title: "Music: an offline player"
+    area: apps
+    level: intermediate
+    size: large
+    skills: [Kotlin, Compose, Media3, MediaStore]
+    mentors: [Saalim Quadri]
+    about: "Start a new app from pvot-app-template. Play the music on the phone, with library browsing, a queue, a notification player and gapless playback. No streaming and no network permission."
+    outcome: "A new repo with a working player that plays local files and survives the app being closed."
+
+  - title: "Maps: offline areas and search"
+    area: apps
+    repo: PvotMaps
+    level: advanced
+    size: large
+    skills: [Kotlin, OpenStreetMap, vector tiles]
+    mentors: [Saalim Quadri]
+    about: "Let people download a region and use the map with no connection, and search places in that region on the phone."
+    outcome: "Download, update and delete offline regions, and on-device place search inside them."
+
+  - title: "Cloud: encrypted backups to a folder you choose"
+    area: sdk
+    repo: PvotCloud
+    level: advanced
+    size: large
+    skills: [Kotlin, Storage Access Framework, cryptography]
+    mentors: [Saalim Quadri]
+    about: "Version 1 of the Cloud SDK keeps backups local. Build the path that writes an encrypted backup of an app's data to a folder the user picks, and restores it on another phone."
+    outcome: "Back up and restore one Pvot app end to end, with a written threat model and tests."
+
+  - title: "Veya: providers for Notes, Reminders and Calendar"
+    area: sdk
+    repo: Veya-sdk
+    level: advanced
+    size: medium
+    skills: [Kotlin, Android IPC, API design]
+    mentors: [Saalim Quadri]
+    about: "Apps tell Veya what they know with a ContextProvider and what they can do with an ActionProvider. Write providers for three Pvot apps and report where the SDK gets in the way."
+    outcome: "Three apps answering Veya on device, and a list of SDK changes backed by real use."
+
+  - title: "PvotLib: an accessibility pass"
+    area: lib
+    repo: PvotLib
+    level: intermediate
+    size: medium
+    skills: [Compose, TalkBack, WCAG]
+    mentors: [Saalim Quadri]
+    about: "Check every component with TalkBack, large fonts, and contrast settings. Fix labels, touch targets and focus order in the library, so every app gets the fixes at once."
+    outcome: "An audit table per component and fixes merged for what fails."
+
+  - title: "PvotLib: screenshot tests for every component"
+    area: lib
+    repo: PvotLib
+    level: intermediate
+    size: medium
+    skills: [Compose, Roborazzi or Paparazzi, CI]
+    mentors: [Saalim Quadri]
+    about: "Liquid glass and motion are easy to break without noticing. Add screenshot tests in light and dark themes and wire them into CI."
+    outcome: "Every public component covered, with CI failing on unexpected visual changes."
+
+  - title: "Reproducible builds and store metadata"
+    area: infra
+    repo: workflows
+    level: intermediate
+    size: medium
+    skills: [Gradle, GitHub Actions, F-Droid tooling]
+    mentors: [Saalim Quadri]
+    about: "Make release builds byte-for-byte reproducible and give every shipping app complete Fastlane store metadata, so more stores can carry Pvot and anyone can verify a build."
+    outcome: "A shared workflow that checks reproducibility, and complete metadata in every shipping app's repo."
+
+  - title: "Try Pvot: more working demos on the website"
+    area: infra
+    repo: pvot-oss.github.io
+    level: beginner
+    size: small
+    skills: [JavaScript, CSS]
+    mentors: [Saalim Quadri]
+    about: "The Try Pvot page runs small working versions of Calculator and Clock in the browser. Add demos for Notes, Weather or Compass in the same style, with no frameworks."
+    outcome: "At least two new demos that work with touch and keyboard on phones and desktops."
+
+  - title: "Translations"
+    area: nocode
+    level: beginner
+    size: small
+    skills: [A language other than English]
+    mentors: [Saalim Quadri]
+    about: "Translate the strings of the apps you use. Strings live in each app's repo, so a translation is a pull request."
+    outcome: "One app fully translated into your language and reviewed by a second speaker."
+
+  - title: "Device testing and bug triage"
+    area: nocode
+    repo: public-issues
+    level: beginner
+    size: small
+    skills: [An Android phone, patience]
+    mentors: [Saalim Quadri]
+    about: "Install the apps on your phone, try the everyday jobs, and turn what breaks into clear reports with steps and logs. Then help sort the issues already open."
+    outcome: "A tested list of apps on your device, and every report you file reproducible by someone else."

@@ -1,0 +1,77 @@
+---
+layout: base
+permalink: /contribute/ideas/
+title: Project ideas
+description: "Project ideas for Pvot contributors and student programs: Android apps, an encrypted backup SDK, an on-device assistant, a design system and the website, with level, size and mentor for each."
+seo_title: "Project ideas · Open-source Android projects to take on at Pvot"
+---
+{%- assign ideas = site.data.ideas %}
+{%- assign gfi = site.social.github | replace: "https://github.com/", "" | prepend: "https://github.com/search?type=issues&q=is%3Aopen+label%3A%22good+first+issue%22+org%3A" %}
+<section class="doc-head">
+  <div class="wrap">
+    <span class="eyebrow hero-meta">Project ideas</span>
+    <h1 class="display" style="margin-top:18px"><span class="hero-line">Pick a project.</span><span class="hero-line dim">Ship it.</span></h1>
+    <p class="lede hero-meta">{{ ideas.items.size }} projects we want built, each with a level, a size and a mentor. They suit student programs and anyone with a few free weeks. Everything you finish ships in a real app.</p>
+    {% include contribute-nav.html %}
+  </div>
+</section>
+
+<section class="doc">
+  <div class="wrap">
+    <div class="idea-how rv">
+      <div><span class="ms">search</span><b>Pick one</b><small>Read the repo and its open issues. Small and beginner projects are the best first step.</small></div>
+      <div><span class="ms">forum</span><b>Say hello</b><small>Tell the mentor on <a href="{{ site.social.telegram }}" target="_blank" rel="noopener">Telegram</a> or in an issue which idea you want and how you would do it.</small></div>
+      <div><span class="ms">merge</span><b>Start small</b><small>Land a <a href="{{ gfi }}" target="_blank" rel="noopener">good first issue</a> first, following the <a href="{{ '/contribute/guide/' | relative_url }}">contributing guide</a>.</small></div>
+    </div>
+
+    <nav class="idea-jump rv" aria-label="Idea areas">
+      {%- for a in ideas.areas %}{% assign n = ideas.items | where: "area", a.key %}
+      <a href="#{{ a.key }}">{{ a.title }} <span>{{ n.size }}</span></a>
+      {%- endfor %}
+    </nav>
+
+    {%- for a in ideas.areas %}
+    {%- assign list = ideas.items | where: "area", a.key %}
+    {%- if list.size > 0 %}
+    <div class="repo-group rv" id="{{ a.key }}">
+      <div class="cat-head">
+        <h2>{{ a.title }}</h2>
+        <p>{{ a.lede }}</p>
+      </div>
+      <div class="idea-grid">
+        {%- for i in list %}
+        <article class="idea">
+          <div class="idea-tags">
+            <span class="idea-level" data-level="{{ i.level }}">{{ i.level | capitalize }}</span>
+            <span>{% case i.size %}{% when 'small' %}Small, about 2 weeks{% when 'medium' %}Medium, about 4 weeks{% else %}Large, 6 weeks or more{% endcase %}</span>
+          </div>
+          <h3>{{ i.title }}</h3>
+          <p>{{ i.about }}</p>
+          <dl>
+            <dt>Outcome</dt><dd>{{ i.outcome }}</dd>
+            <dt>Skills</dt><dd>{{ i.skills | join: ", " }}</dd>
+            <dt>Mentor</dt><dd>{{ i.mentors | join: ", " }}</dd>
+          </dl>
+          {%- if i.repo %}
+          <a class="idea-repo" href="{{ site.social.github }}/{{ i.repo }}" target="_blank" rel="noopener"><span class="ms">code</span>{{ i.repo }}<span class="ms">arrow_outward</span></a>
+          {%- else %}
+          <span class="idea-repo idea-new"><span class="ms">add</span>New repo</span>
+          {%- endif %}
+        </article>
+        {%- endfor %}
+      </div>
+    </div>
+    {%- endif %}
+    {%- endfor %}
+
+    <div class="repo-group rv">
+      <div class="cat-head">
+        <h2>Your own idea</h2>
+        <p>The best projects are often the ones nobody listed.</p>
+      </div>
+      <p class="idea-own">Open an issue in the <a href="{{ site.social.issues }}" target="_blank" rel="noopener">public tracker</a> with what you want to build, why it helps people leave Google, and a rough plan. If it fits Pvot, we will find you a mentor and add it here.</p>
+    </div>
+
+    <p class="doc-note">Every Pvot repo is open source under Apache-2.0, GPL-3.0 or AGPL-3.0, with SPDX headers checked in CI. Program organizers: write to <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a>.</p>
+  </div>
+</section>
