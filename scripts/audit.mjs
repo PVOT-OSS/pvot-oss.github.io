@@ -28,7 +28,7 @@ const AXE_WIDTHS = [390, 1280];
 
 // Elements that scroll sideways on purpose, or are decoration.
 const IGNORE = '[hidden],[aria-hidden="true"],script,style,noscript,.sr-only,.tp,.cmp-jump,.seg';
-const SCROLLERS = 'pre,.shots-rail,.tp-shots,.cmp-jump,.home-grid,.seg,.tl-app';
+const SCROLLERS = 'pre,.shots-rail,.tp-shots,.cmp-jump,.home-grid,.seg,.tl-app,.doc-table';
 
 // ---- a static server for _site --------------------------------------------------------------
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml',

@@ -1,0 +1,37 @@
+---
+layout: base
+permalink: /security/
+title: Security
+description: "How to report a security problem in a Pvot app, library or this website, privately, and what happens next."
+seo_title: "Security · Report a problem in Pvot privately"
+---
+<section class="doc-head">
+  <div class="wrap">
+    <span class="eyebrow hero-meta">Security</span>
+    <h1 class="display" style="margin-top:18px"><span class="hero-line">Found a hole?</span><span class="hero-line">Tell us first.</span></h1>
+    <p class="lede hero-meta">How to report a security problem in a Pvot app, library or this website without putting people at risk.</p>
+  </div>
+</section>
+
+<section class="doc">
+  <div class="wrap"><div class="doc-body">
+    <h2>Report it privately</h2>
+    <p>Please don't report security problems in public issues, pull requests or chats. Instead, email <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a> with:</p>
+    <ul>
+      <li>the app, library or page affected, and its version,</li>
+      <li>what the problem is, and what an attacker could do with it,</li>
+      <li>the steps to reproduce it, or a proof of concept.</li>
+    </ul>
+    <p>Where a repository has it turned on, you can also use the <strong>Report a vulnerability</strong> button on the repository's Security tab on GitHub.</p>
+
+    <h2>What happens next</h2>
+    <ul>
+      <li>We reply to confirm we got your report.</li>
+      <li>We keep you updated while we fix it, and agree with you when to make it public.</li>
+      <li>We credit you in the release notes, unless you'd rather not be named.</li>
+    </ul>
+
+    <h2>What counts</h2>
+    <p>Anything in <a href="{{ site.social.github }}" target="_blank" rel="noopener">PVOT-OSS</a>: the apps, PvotLib, Veya, Pvot Cloud, the platform code and this website. A Pvot app that sends data somewhere you didn't ask it to counts too. That would break our <a href="{{ '/privacy/' | relative_url }}">privacy promise</a>, and we treat it as a security problem.</p>
+  </div></div>
+</section>

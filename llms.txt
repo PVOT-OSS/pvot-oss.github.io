@@ -51,6 +51,9 @@ Key facts:
 
 - [Where to contribute]({{ '/contribute/' | absolute_url }}): every public repo, grouped.
 - [Project ideas]({{ '/contribute/ideas/' | absolute_url }}): projects for contributors and student programs, with level, size and mentor.
+- [Code of conduct]({{ '/contribute/conduct/' | absolute_url }}): Contributor Covenant 2.1, for every Pvot space. Reports go to {{ site.contact_email }}.
+- [For maintainers]({{ '/contribute/maintainers/' | absolute_url }}): the shared CI checks (REUSE, pre-commit, DCO sign-off, build) and how work goes public.
+- [Security]({{ '/security/' | absolute_url }}): report security problems privately to {{ site.contact_email }}.
 - [Contributing guide]({{ '/contribute/guide/' | absolute_url }}): DCO sign-off, SPDX headers, pull requests.
 - [Donate]({{ '/contribute/donate/' | absolute_url }}) and [Sponsors]({{ '/contribute/sponsors/' | absolute_url }})
 

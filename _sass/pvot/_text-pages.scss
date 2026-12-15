@@ -7,7 +7,7 @@
 .doc-head .display { font-size: clamp(52px, 8vw, 116px); }
 .doc-head .lede { margin-top: 26px; }
 .doc { padding: 72px 0 140px; }
-.doc-body { max-width: 720px; }
+.doc-body { max-width: 720px; overflow-wrap: break-word; }
 .doc-body h2 { margin: 64px 0 16px; font-size: 30px; font-weight: 650; letter-spacing: -0.04em; line-height: 1.1; }
 .doc-body h2:first-child { margin-top: 0; }
 .doc-body p, .doc-body li { color: var(--ink-2); font-size: 18px; line-height: 1.65; }

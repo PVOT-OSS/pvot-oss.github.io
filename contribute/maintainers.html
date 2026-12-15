@@ -1,0 +1,60 @@
+---
+layout: base
+permalink: /contribute/maintainers/
+title: For maintainers
+description: "What PVOT-OSS members look after: the checks every repository runs, how a repository or a change goes public, and what members agree to."
+seo_title: "For maintainers · How Pvot repositories are run"
+---
+<section class="doc-head">
+  <div class="wrap">
+    <span class="eyebrow hero-meta">For maintainers</span>
+    <h1 class="display" style="margin-top:18px"><span class="hero-line">Same rules,</span><span class="hero-line">every repo.</span></h1>
+    <p class="lede hero-meta">For members of the PVOT-OSS organization: the checks every repository runs, how work goes public, and what we agree to. Contributors only need the <a href="{{ '/contribute/guide/' | relative_url }}">contributing guide</a>.</p>
+    {% include contribute-nav.html %}
+  </div>
+</section>
+
+<section class="doc">
+  <div class="wrap"><div class="doc-body">
+    <h2>What lives in PVOT-OSS</h2>
+    <p>Everything in <a href="{{ site.social.github }}" target="_blank" rel="noopener">PVOT-OSS</a> is public, open source and redistributable, unless a repository says otherwise. That covers the apps, the libraries (PvotLib, Veya and Pvot Cloud), the platform code, and this website.</p>
+    <p>Some work starts in private repositories: early design, large refactors, and security fixes. It moves to PVOT-OSS once it meets the publishing steps below.</p>
+
+    <h2 id="checks">Wire up the checks</h2>
+    <p>Every app and library runs <a href="{{ '/contribute/guide/#checks' | relative_url }}">the checks in the contributing guide</a> before a change merges or a repository goes public. Each one is a shared workflow in <a href="{{ site.social.github }}/workflows" target="_blank" rel="noopener">PVOT-OSS/workflows</a>. Call them from the repository:</p>
+<pre tabindex="0" class="code"><span class="c"># .github/workflows/checks.yml</span>
+<span class="k">on</span>: [pull_request, push]
+<span class="k">jobs</span>:
+  <span class="k">reuse</span>:
+    <span class="k">uses</span>: <span class="s">PVOT-OSS/workflows/.github/workflows/reuse.yml@main</span>
+  <span class="k">pre-commit</span>:
+    <span class="k">uses</span>: <span class="s">PVOT-OSS/workflows/.github/workflows/pre-commit.yml@main</span>
+  <span class="k">dco</span>:
+    <span class="k">if</span>: github.event_name == <span class="s">'pull_request'</span>
+    <span class="k">uses</span>: <span class="s">PVOT-OSS/workflows/.github/workflows/dco.yml@main</span>
+  <span class="k">build</span>:
+    <span class="k">uses</span>: <span class="s">PVOT-OSS/workflows/.github/workflows/android-build.yml@main</span></pre>
+    <p>Then make each one a required status check in the repository's branch protection, so nothing merges without it. New checks are added to the guide once agreed, and the guide is what "ready" means.</p>
+
+    <h2>Publishing a repository or a change</h2>
+    <p>Before anything moves from a private repository to PVOT-OSS:</p>
+    <ol class="steps">
+      <li><strong>The checks pass.</strong> All of them, on a clean checkout.</li>
+      <li><strong>Nothing private is left.</strong> No internal links, hostnames, keys, tokens, user data, or references to private repositories. Check the history too, not just the latest commit, and squash or rewrite it if needed.</li>
+      <li><strong>It explains itself.</strong> A README that says what it is, its status and how to build it, and a license.</li>
+      <li><strong>It is ready for outsiders.</strong> Its APIs and screens are ready for people outside the team, or the README says clearly that they aren't yet.</li>
+      <li><strong>A maintainer has reviewed it.</strong></li>
+    </ol>
+
+    <h2>What members agree to</h2>
+    <ul>
+      <li>Keep private work private. Don't mention unreleased products, private repositories or internal discussions in public issues, pull requests or chats until they're published.</li>
+      <li>Talk to a maintainer before a big change to the platform, PvotLib or the shared design.</li>
+      <li>Hold every repository to the checks when you review, including your own.</li>
+      <li>Follow the <a href="{{ '/contribute/conduct/' | relative_url }}">code of conduct</a>. It applies to members too.</li>
+    </ul>
+
+    <h2>Who to ask</h2>
+    <p>For workflow, publishing and access, ask Saalim Quadri (<a href="https://github.com/danascape" target="_blank" rel="noopener">@danascape</a>). For anything sensitive, such as security or conduct, email <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a>.</p>
+  </div></div>
+</section>

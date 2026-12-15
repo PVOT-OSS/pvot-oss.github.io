@@ -101,3 +101,14 @@
 
 @media (max-width: 860px) { .mat-wall { align-content: space-around; } }
 @media (min-width: 861px) { .mat-wall span:nth-child(n+5) { display: none; } }
+
+/* Tables in text pages (the checks on /contribute/guide/). They scroll sideways on phones,
+   so the wrapper takes keyboard focus. */
+.doc-table { margin: 8px 0 24px; overflow-x: auto; border-radius: 18px; box-shadow: inset 0 0 0 1px var(--line); }
+.doc-table:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.doc-table table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
+.doc-table th, .doc-table td { padding: 14px 16px; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
+.doc-table thead th { border-top: 0; font-size: 13px; font-weight: 600; color: var(--ink-3); }
+.doc-table tbody th { font-weight: 600; color: var(--ink); white-space: nowrap; }
+.doc-table td { color: var(--ink-2); }
+.doc-table td code { white-space: nowrap; }
