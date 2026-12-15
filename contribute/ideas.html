@@ -35,13 +35,17 @@ seo_title: "Project ideas · Open-source Android projects to take on at Pvot"
     <div class="repo-group rv" id="woc">
       <div class="cat-head">
         <h2>Winter of Code</h2>
-        <p>We applied to <a href="{{ woc.program_url }}" target="_blank" rel="noopener">{{ woc.program }}</a> with these {{ woc.projects.size }} projects.</p>
+        {%- assign picked = woc.projects | where: "selected", true %}
+        {%- assign others = woc.projects | where_exp: "w", "w.selected != true" %}
+        <p>{% for w in picked %}{% if forloop.last and forloop.length > 1 %} and {% elsif forloop.index > 1 %}, {% endif %}{% if w.name contains 'PVOT' %}the {% endif %}{{ w.name }}{% endfor %} {% if picked.size == 1 %}is{% else %}are{% endif %} taking part in <a href="{{ woc.program_url }}" target="_blank" rel="noopener">{{ woc.program }}</a>. Until December 31, explore {% if picked.size == 1 %}it{% else %}them{% endif %}, make contributions and tell us why you want to work with us. We choose contributors in the first week of January, and the coding period runs from January 9 to February 10. Our other {{ others.size }} submitted projects are below too, and open to anyone outside the program.</p>
       </div>
       <!-- lint:off: the Winter of Code submission, word for word -->
       <div class="idea-grid">
-        {%- for w in woc.projects %}
+        {%- assign ordered = picked | concat: others %}
+        {%- for w in ordered %}
         <article class="idea">
           <div class="idea-tags">
+            {%- if w.selected %}<span class="idea-level" data-level="picked">In Winter of Code</span>{% endif %}
             <span class="idea-level" data-level="{{ w.level }}">{% if w.level == 'all' %}All levels{% else %}{{ w.level | capitalize }}{% endif %}</span>
             <span>{% case w.size %}{% when 'small' %}Small, about 2 weeks{% when 'medium' %}Medium, about 4 weeks{% else %}Large, 6 weeks or more{% endcase %}</span>
             {%- if w.new %}<span class="idea-level" data-level="new">New project</span>{% endif %}

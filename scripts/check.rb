@@ -89,6 +89,7 @@ def check_data
     need(:data, w, p, "name", "level", "size", "mentors", "about")
     one_of(:data, w, p["level"], %w[beginner intermediate advanced all], "level")
     one_of(:data, w, p["size"], %w[small medium large], "size")
+    one_of(:data, w, p["selected"], [nil, true], "selected")
   end
 
   alt = data("alternatives")
