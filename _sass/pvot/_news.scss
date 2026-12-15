@@ -1,0 +1,33 @@
+// SPDX-License-Identifier: Apache-2.0
+// News: the /news/ list and a post's header and links.
+
+.news-feed-link { margin-top: 28px; }
+.news-feed-link .btn .ms { font-size: 20px; }
+
+.news-list { max-width: 820px; margin: 0; padding: 0; list-style: none; }
+.news-item {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 8px 28px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--line);
+}
+.news-item:first-child { padding-top: 0; }
+.news-item time { padding-top: 6px; font-size: 14px; font-weight: 500; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.news-item h2 { margin: 0 0 8px; font-size: 24px; font-weight: 650; letter-spacing: -0.03em; line-height: 1.2; }
+.news-item h2 a { color: var(--ink); transition: color 0.2s; }
+.news-item h2 a:hover { color: var(--primary); }
+.news-item p { margin: 0; color: var(--ink-2); font-size: 16px; line-height: 1.6; }
+@media (max-width: 640px) {
+  .news-item { grid-template-columns: minmax(0, 1fr); }
+  .news-item time { padding-top: 0; }
+}
+
+.post-back { display: inline-flex; align-items: center; gap: 6px; transition: color 0.2s; }
+.post-back .ms { font-size: 18px; }
+.post-back:hover { color: var(--ink); }
+.doc-head .post-title { max-width: 16ch; font-size: clamp(36px, 6vw, 80px); line-height: 1.02; }
+/* Post titles are sentences of any length, so they wrap, unlike the hand-broken page titles. */
+.post-title > span { width: auto; white-space: normal; overflow-wrap: anywhere; }
+.post-date { margin-top: 18px; font-size: 15px; color: var(--ink-3); }
+.doc-body .post-links { margin-top: 32px; }

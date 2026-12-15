@@ -63,6 +63,17 @@ def check_data
   end
   data("screens").each_key { |k| fail!(:data, "_data/screens.yml: `#{k}` is not an app") unless slugs.include?(k) }
 
+  Dir[File.join(ROOT, "_posts", "*")].sort.each do |f|
+    w = "_posts/#{File.basename(f)}"
+    unless File.basename(f) =~ /\A\d{4}-\d{2}-\d{2}-[a-z0-9-]+\.md\z/
+      fail!(:data, "#{w}: name posts YYYY-MM-DD-slug.md, lowercase with hyphens")
+      next
+    end
+    fm = front_matter(f)
+    need(:data, w, fm, "title", "description")
+    (fm["links"] || []).each { |l| need(:data, "#{w} link", l, "t", "u") }
+  end
+
   ideas = data("ideas")
   areas = ideas["areas"].map { |a| a["key"] }
   ideas["items"].each_with_index do |i, n|

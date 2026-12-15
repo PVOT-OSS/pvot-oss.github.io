@@ -16,10 +16,25 @@ collections:
 defaults:
   - scope: { path: "", type: "apps" }
     values: { layout: "app" }
+  - scope: { path: "", type: "posts" }
+    values: { layout: "post" }
+
+# News: posts live in _posts/ as YYYY-MM-DD-slug.md and publish at /news/<slug>/.
+# Every post needs a title and a description; scripts/check.rb enforces that.
+permalink: /news/:title/
+
+# The news feed (Atom), at /feed.xml.
+author:
+  name: Pvot
+  email: "contact@pvot.tech"
+feed:
+  path: feed.xml
+  excerpt_only: false
 
 plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
+  - jekyll-feed
 
 # Styles: assets/css/main.scss pulls in _sass/pvot/, in cascade order.
 sass:

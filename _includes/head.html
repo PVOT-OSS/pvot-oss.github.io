@@ -34,7 +34,12 @@
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#000000" />
 
+  {%- if page.collection == 'posts' %}
+  <meta property="og:type" content="article" />
+  <meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}" />
+  {%- else %}
   <meta property="og:type" content="website" />
+  {%- endif %}
   <meta property="og:site_name" content="{{ site.title }}" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:title" content="{{ title | escape }}" />
@@ -52,6 +57,7 @@
 
   <link rel="preload" href="{{ '/assets/fonts/inter-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="{{ '/assets/fonts/material-symbols-rounded.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin />
+  <link rel="alternate" type="application/atom+xml" title="Pvot news" href="{{ '/feed.xml' | absolute_url }}" />
   <link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="{{ '/assets/og/icon-180.png' | relative_url }}" />
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}" />

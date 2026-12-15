@@ -77,6 +77,21 @@
       ]
     }
     {%- endif %}
+    {%- if page.collection == 'posts' %},
+    {
+      "@type": "BlogPosting",
+      "@id": {{ here | append: '#post' | jsonify }},
+      "headline": {{ page.title | jsonify }},
+      "description": {{ page.description | jsonify }},
+      "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+      "url": {{ here | jsonify }},
+      "image": {{ include.og | absolute_url | jsonify }},
+      "inLanguage": "en",
+      "mainEntityOfPage": { "@id": {{ here | append: '#webpage' | jsonify }} },
+      "author": { "@id": {{ org | jsonify }} },
+      "publisher": { "@id": {{ org | jsonify }} }
+    }
+    {%- endif %}
     {%- if page.url == '/pvotlib/' %},
     {
       "@type": "SoftwareSourceCode",

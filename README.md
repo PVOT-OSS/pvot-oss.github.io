@@ -38,11 +38,12 @@ node scripts/audit.mjs     # every page in headless Chrome at 320, 360, 390 and 
 - A running `jekyll serve` rewrites `_site` whenever a source file changes, and keeps the
   `_config.yml` it started with. Restart it after changing the config.
 
-## How it is organised
+## How it is organized
 
 | Path | What it is |
 |------|------------|
 | `_apps/*.md` | One file per app. Front matter (title, tagline, category, icon, status, repo, summary, features) is the single source of truth. |
+| `_posts/*.md`, `news.html` | News at `/news/`, newest first, and the Atom feed at `/feed.xml` (jekyll-feed). |
 | `_data/categories.yml` | Categories, each with its glyph `color` and the `blobs` that tint its app pages. |
 | `_config.yml` | Site metadata, social links, the nav. |
 | `_layouts/` | `base.html` (shell) and `app.html` (per-app page). |
@@ -108,6 +109,20 @@ are dark, themed icons. When an app has a real launcher icon, render it with
 `python3 scripts/app-icon.py <app>/src/main/res assets/icons/<slug>.svg` and set
 `app_icon: /assets/icons/<slug>.svg`; pages and link previews then use it instead of the glyph. If you use a new icon, run `./scripts/fonts.sh` so the glyph is in the font subset, and
 `ruby scripts/og.rb` for the app's link preview.
+
+### Posting news
+
+Add `_posts/YYYY-MM-DD-slug.md`; it publishes at `/news/slug/` and in `/feed.xml`:
+
+```markdown
+---
+title: "Messages 1.0.10: reliable MMS and SMS"
+description: "One sentence. It shows on /news/, in link previews and in feed readers."
+links:
+  - { t: "Release 1.0.10 on GitHub", u: "https://github.com/PVOT-OSS/Messages/releases/tag/v1.0.10" }
+---
+The post, in Markdown. Keep to what the release notes or the repo can show.
+```
 
 ### SEO, previews and fonts
 

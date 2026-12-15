@@ -1,0 +1,29 @@
+---
+layout: base
+---
+{%- comment -%} One news post. Front matter: title, description, and optionally `links`
+  (a list of { t, u }) for the release, source or app the post is about. {%- endcomment -%}
+<article class="post">
+  <section class="doc-head">
+    <div class="wrap">
+      <a class="eyebrow hero-meta post-back" href="{{ '/news/' | relative_url }}"><span aria-hidden="true" class="ms">arrow_back</span>News</a>
+      <h1 class="display post-title" style="margin-top:18px"><span class="hero-line">{{ page.title }}</span></h1>
+      <p class="lede hero-meta">{{ page.description }}</p>
+      <p class="post-date hero-meta"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%B %-d, %Y' }}</time></p>
+    </div>
+  </section>
+
+  <section class="doc">
+    <div class="wrap"><div class="doc-body">
+      {{ content }}
+      {%- if page.links %}
+      <ul class="post-links">
+        {%- for l in page.links %}
+        <li><a href="{{ l.u }}"{% unless l.u contains '://' %}{% else %} target="_blank" rel="noopener"{% endunless %}>{{ l.t }}</a></li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+      <p class="doc-note">More in <a href="{{ '/news/' | relative_url }}">News</a>. Follow along with the <a href="{{ '/feed.xml' | relative_url }}">feed</a> in any feed reader.</p>
+    </div></div>
+  </section>
+</article>

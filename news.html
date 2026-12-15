@@ -1,0 +1,31 @@
+---
+layout: base
+permalink: /news/
+title: News
+description: "Releases and project news from Pvot, newest first. Follow along with the feed in any feed reader."
+seo_title: "News · Pvot releases and updates"
+---
+<section class="doc-head">
+  <div class="wrap">
+    <span class="eyebrow hero-meta">News</span>
+    <h1 class="display" style="margin-top:18px"><span class="hero-line">What's new</span><span class="hero-line">in Pvot.</span></h1>
+    <p class="lede hero-meta">Releases and project news, newest first. No newsletter and no account: follow the feed in any feed reader.</p>
+    <p class="news-feed-link hero-meta"><a class="btn btn-line" href="{{ '/feed.xml' | relative_url }}"><span aria-hidden="true" class="ms">rss_feed</span>Subscribe to the feed</a></p>
+  </div>
+</section>
+
+<section class="doc">
+  <div class="wrap">
+    <ol class="news-list">
+      {%- for post in site.posts %}
+      <li class="news-item">
+        <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%b %-d, %Y' }}</time>
+        <div>
+          <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+          <p>{{ post.description }}</p>
+        </div>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
